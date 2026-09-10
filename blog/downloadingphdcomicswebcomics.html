@@ -1,65 +1,233 @@
-<html>
-  <head>
-    <meta charset=utf-8>
-    <title>Blog |-Ankit Vadehra</title>
-    <link rel="stylesheet" href="style.css" type="text/css">
-   </head>
-  <body>
-    <div class=container>
-      <div class=header>
-        <a href="http://ankitvad.github.io/">Ankit Vadehra</a> (Thoughts and Musings.)
-      </div>
-      <div class=navigation>
-        <ul>
-          <li><a href="/">home</a>
-          <li><a href="/blog/blog.html">blog</a>
-          <li><a href="/blog/projects.html">projects</a>
-          </ul>
-      </div>
-      <div class=body>
-      <!--Enter Title in Line(21). Date on Line(24) Content on(27)-->
-  <h1 class="title">
-Downloading PHDComics WebComics
-  </h1>
-  <p class=date>written on 
-15/01/2015
-  </p>
-  <p>
-For so long i've wanted to download all of the <a href="http://phdcomics.com/comics.php"> PHDComics</a> web comics. For those of you who don't know what it is, PHDComics are a series of web comics by Jorge Cham that depict the common idiosyncrasies of Graduate School and the Grad Student's life. They are pretty Hilarious. :D<br> Anyways, so i finally sat to write a simple script that could download all of the comics for me. Sounds simple right? A simple loop, culr/wget and presto, all images downloaded. Nopes.!! Took me a good 1 Hour and 15 minutes to figure stuff out and write it down.<h2>The Problem</h2>I'm not sure why or how, but, the PHDComics web servers have somehow banned the normal tools like: "wget", "curl/libcurl", "lynx" etc from accessing their servers. They just send really awesome 403-Errors. So, it seemed that Python was the only way to go. Python with "urllib" and "BeautifulSoup" would have easily scraped everything in no time. But, 15 minutes in and i realized that there's this tool called <b><a href="http://w3m.sourceforge.net/" > w3m </a></b> which is a terminal browser like lynx, and while it's not that popular, it is capable of dumping the source code of a website, which is cool..<h2>The Solution..</h2>Now, that i found w3m, i started messing with it, and it was able to successfully connect and send cookies to the PHDComics host. Now, the only problem with w3m is that if you try to open an image file directly with it, it gets saved in the root directory under .w3m folder with some random filename, and there is no way to control the output directory. Not only this it also opens the image file after downloading in firefox/iceweasel. Now, i have no problem in renaming files. A simple <b>ls</b> command should suffice but, there is NO-WAY in hell I'm closing 1776 tabs in Iceweasel. No Sir. NO! So the only thing left to do was to call in a little bit of Python to make downloading and renaming of the file a little bit easier. Also, since I'm getting the source code for the file, i don't require BeautifulSoup module and hence the Python Distribution(..out of the box) should work without any extra module support.<br>Now for the code:
-<code><pre>
-for i in {1..1776}
-do
-  w3m -dump_source "http://phdcomics.com/comics/archive.php?comicid="$i>test.txt
-  file_line=$(grep "&lt;td bgcolor=#FFFFFF align=center>&lt;img id=comic name=comic src=http://www.phdcomics.com/comics/archive/" test.txt)
-  x="${file_line#*src=}"
-  x="${x%% *}"
-  python test.py $i $x
-  echo -e "Recieved Image: "$i
-  echo -e " " 
-done</code></pre>
-Here, -dump_source tag very successfully ports the whole HTML static source to a test TXT file. Now, PHDComics have a very simple page structure and the image is always linked after the same tag always ie:
-<code>
-"&lt;td bgcolor=#FFFFFF align=center>&lt;img id=comic name=comic src=http://www.phdcomics.com/comics/archive/"</code>
-followed by the image name. This makes it very easy to "grep" the line containing these things. After that there is just very simple RegEX that is awesome in BASH.
-<code>
-x="${file_line#*src=}"</code>Successfully removes everything before and including "src=" from the URL.
-<code>x="${x%% *}"</code>Removes everything after the URL. Hence, after this, we are just left with the URL of the image file in the variable x.This, along with the counter ie. "i" is passed to the Python Program "test.py":
-<code><pre>
-import urllib
-import sys
-count=sys.argv[1]
-url=sys.argv[2]
-urllib.urlretrieve(url,"%s.gif"%count)
-</code></pre>
-This saves all of the images in the directory, in a proper sequential order.
-An hour to write the code. 35 minutes to download all the files(..1776 images), and now I'm of to covert the images to send it to my Kindle. Whew!!<br>BASH has this raw power, which i love. SO-SO much.!!
-  </p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A simple BASH+Python script to sequentially download PHDComics comic strips, after the usual tools got a 403.">
+<meta property="og:title" content="Downloading PHDComics WebComics">
+<meta property="og:description" content="A simple BASH+Python script to sequentially download PHDComics comic strips, after the usual tools got a 403.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ankitvad.github.io/blog/downloadingphdcomicswebcomics.html">
+<title>Downloading PHDComics WebComics | Ankit Vadehra</title>
+<link rel="icon" href="/favicon1.ico">
+<link rel="alternate" type="application/rss+xml" title="Ankit Vadehra" href="/blog/feed.xml">
+<link rel="stylesheet" href="/tokens.css">
+
+<style>
+body { min-height: 100%; padding: 7vh 0 3rem; }
+
+#card {
+  width: min(var(--card-post), 92vw);
+  margin: 0 auto;
+  padding: var(--card-pad) var(--card-pad) calc(var(--card-pad) * 1.4);
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(2rem, 7vmin, 3.2rem);
+  line-height: 0.98;
+  margin: 0.45em 0 0.35em;
+  color: var(--accent);
+}
+.meta { font-family: var(--display); font-size: 0.85rem; color: var(--nav); line-height: 1.6; }
+.meta b { font-weight: normal; color: var(--ink); opacity: 0.6; }
+.meta a { color: var(--nav); }
+.meta a:hover { color: var(--accent); }
+
+/* ---- reading body ---- */
+.body {
+  font-family: var(--reading);
+  font-size: var(--read-size);
+  line-height: var(--read-leading);
+  max-width: var(--read-measure);
+  margin-top: 1.8em;
+}
+.body p, .body ul, .body ol { margin-bottom: 1em; }
+.body ul, .body ol { padding-left: 1.4em; }
+.body li { margin-bottom: 0.25em; }
+.body a { color: var(--accent); }
+.body a:hover, .body a:focus-visible { color: var(--ink); text-decoration: underline; }
+.body h2 { font-family: var(--display); font-size: 1.55em; line-height: 1.1; margin: 0.4em 0 0.5em; }
+.body h3 { font-family: var(--display); font-size: 1.2em; line-height: 1.15; margin: 1.4em 0 0.4em; }
+.body strong { font-family: var(--display); font-weight: normal; }
+.body em { font-style: italic; }
+.body blockquote { border-left: 3px solid var(--accent); padding: 0.2em 1em; margin: 1.2em 0; opacity: 0.85; }
+.body code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: rgba(0,0,0,0.05);
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+}
+.body pre {
+  position: relative;
+  margin: 1.2em 0 1.4em;
+  padding: 1em 1.1em;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  overflow-x: auto;
+  font-size: 0.82em;
+  line-height: 1.5;
+  tab-size: 4;
+}
+.body pre code { background: none; padding: 0; font-size: 1em; }
+.body pre[data-lang]::after {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.55em; right: 0.8em;
+  font-family: var(--display);
+  font-size: 0.75em;
+  color: var(--nav);
+}
+/* Pygments tokens mapped to the site's role colors */
+.k, .kn, .kd, .kr, .kt, .ow { color: var(--contact-accent); }
+.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: var(--about-accent); }
+.nb, .bp, .kc { color: var(--home-accent); }
+.c, .c1, .cm, .cp, .cs, .ch { color: var(--nav); font-style: italic; }
+.nf, .fm, .nc, .nn { color: var(--networks-accent); }
+.nv, .vg, .vi { color: var(--blog-accent); }
+.m, .mi, .mf, .mh, .mo { color: var(--blog-accent); }
+.gp { color: var(--nav); }
+
+.body figure { margin: 1.4em 0 1.6em; }
+.body figure img { display: block; max-width: 100%; height: auto; border-radius: 2px; }
+.body figcaption { font-family: var(--display); font-size: 0.8em; color: var(--nav); margin-top: 0.5em; }
+.body img { max-width: 100%; height: auto; }
+
+.wave-rule {
+  display: block;
+  width: 110px; height: 26px;
+  margin: 2.2em 0 1.4em;
+  stroke: var(--accent); stroke-width: 4; fill: none; stroke-linecap: round;
+  opacity: 0.55;
+}
+
+/* ---- prev / next ---- */
+.postnav {
+  margin-top: 3em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5em;
+  font-size: 0.95rem;
+}
+.postnav a { display: block; transition: transform 0.15s, color 0.15s; }
+.postnav a:hover, .postnav a:focus-visible { color: var(--accent); }
+.postnav .prev:hover { transform: translateX(-0.3em); }
+.postnav .next { text-align: right; }
+.postnav .next:hover { transform: translateX(0.3em); }
+.postnav small { display: block; font-family: var(--display); font-size: 0.72em; color: var(--nav); margin-bottom: 0.2em; }
+.postnav b { font-family: var(--display); font-weight: normal; }
+.postnav .back { grid-column: 1 / -1; font-family: var(--display); font-size: 0.8em; color: var(--nav); }
+.postnav .back:hover { color: var(--accent); transform: none; }
+
+/* ---- progress: the arrow rides the wave as you read ---- */
+#progress { position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 2; pointer-events: none; }
+#progress svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#progress .line { stroke: rgba(0,0,0,0.22); stroke-width: 2; fill: none; }
+#progress .arrow { fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+
+@media (max-width: 600px) {
+  .postnav { grid-template-columns: 1fr; }
+  .postnav .next { text-align: left; }
+  .postnav .next:hover { transform: translateX(0.3em); }
+}
+@media (prefers-reduced-motion: reduce) { .postnav a { transition: none; } }
+</style>
+</head>
+
+<body data-section="blog">
+
+<canvas id="dust" aria-hidden="true" data-count="220" data-shapes="0"></canvas>
+
+<div id="progress" aria-hidden="true">
+  <svg viewBox="0 0 1000 34" preserveAspectRatio="none">
+    <path id="pline" class="line" d="M 0 17 C 125 4, 250 30, 375 17 S 625 4, 750 17 S 875 30, 1000 17"/>
+  </svg>
+  <svg id="parrow" style="position:absolute; top:0; left:0; width:22px; height:34px; overflow:visible" viewBox="0 0 22 34">
+    <path class="arrow" d="M 4 8 L 19 17 L 4 26 Z"/>
+  </svg>
+</div>
+
+<article id="card" class="card">
+  <div class="mini">
+    <a href="/">Home</a>
+    <a href="/blog/blog.html">Blog</a>
+    <a href="/blog/projects.html">Projects</a>
   </div>
-  <div class=footer>
-    <p>Blog Powered using <a href="https://github.com/ankitvad/caffeinepost">CaffeinePost</a></p>
-    <p>You can find me at:</p>
-    <p><a href="http://github.com/ankitvad">GitHub</a>, <a href="http://www.linkedin.com/in/ankitvad">LinkedIn</a>, <a href="https://www.facebook.com/ankit.vadehra">Facebook</a>,<br><a href="http://www.twitter.com/ankitvad">Twitter</a></p>
+
+  <h1>Downloading PHDComics WebComics</h1>
+  <p class="meta">
+    written on <b>15/01/2015</b>, about a 3 minute read<br>
+<a href="/blog/blog.html#bash">bash</a>, <a href="/blog/blog.html#python">python</a>, <a href="/blog/blog.html#scraping">scraping</a>  </p>
+
+  <div class="body">
+    <p>For so long i&rsquo;ve wanted to download all of the <a href="http://phdcomics.com/comics.php">PHDComics</a> web comics. For those of you who don&rsquo;t know what it is, PHDComics are a series of web comics by Jorge Cham that depict the common idiosyncrasies of Graduate School and the Grad Student&rsquo;s life. They are pretty Hilarious. :D</p>
+<p>Anyways, so i finally sat to write a simple script that could download all of the comics for me. Sounds simple right? A simple loop, curl/wget and presto, all images downloaded. Nopes.!! Took me a good 1 Hour and 15 minutes to figure stuff out and write it down.</p>
+<svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg><h2>The Problem</h2>
+<p>I&rsquo;m not sure why or how, but, the PHDComics web servers have somehow banned the normal tools like &ldquo;wget&rdquo;, &ldquo;curl/libcurl&rdquo;, &ldquo;lynx&rdquo; etc. from accessing their servers. They just send really awesome 403-Errors. So, it seemed that Python was the only way to go. Python with &ldquo;urllib&rdquo; and &ldquo;BeautifulSoup&rdquo; would have easily scraped everything in no time. But, 15 minutes in and i realized that there&rsquo;s this tool called <strong><a href="http://w3m.sourceforge.net/">w3m</a></strong> which is a terminal browser like lynx, and while it&rsquo;s not that popular, it is capable of dumping the source code of a website, which is cool..</p>
+<svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg><h2>The Solution..</h2>
+<p>Now that i found w3m, i started messing with it, and it was able to successfully connect and send cookies to the PHDComics host. Now, the only problem with w3m is that if you try to open an image file directly with it, it gets saved in the root directory under the <code>.w3m</code> folder with some random filename, and there is no way to control the output directory. Not only this, it also opens the image file after downloading in firefox/iceweasel. Now, i have no problem in renaming files. A simple <code>ls</code> command should suffice but, there is NO-WAY in hell I&rsquo;m closing 1776 tabs in Iceweasel. No Sir. NO! So the only thing left to do was to call in a little bit of Python to make downloading and renaming of the file a little bit easier. Also, since I&rsquo;m getting the source code for the file, i don&rsquo;t require the BeautifulSoup module and hence the Python distribution (..out of the box) should work without any extra module support.</p>
+<p>Now for the code:</p>
+<pre data-lang="bash"><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..1776<span class="o">}</span>
+<span class="k">do</span>
+<span class="w">  </span>w3m<span class="w"> </span>-dump_source<span class="w"> </span><span class="s2">&quot;http://phdcomics.com/comics/archive.php?comicid=&quot;</span><span class="nv">$i</span>&gt;test.txt
+<span class="w">  </span><span class="nv">file_line</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span><span class="s2">&quot;&lt;td bgcolor=#FFFFFF align=center&gt;&lt;img id=comic name=comic src=http://www.phdcomics.com/comics/archive/&quot;</span><span class="w"> </span>test.txt<span class="k">)</span>
+<span class="w">  </span><span class="nv">x</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">file_line</span><span class="p">#*src=</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">  </span><span class="nv">x</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">x</span><span class="p">%% *</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">  </span>python<span class="w"> </span>test.py<span class="w"> </span><span class="nv">$i</span><span class="w"> </span><span class="nv">$x</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;Recieved Image: &quot;</span><span class="nv">$i</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot; &quot;</span>
+<span class="k">done</span></code></pre>
+<p>Here, <code>-dump_source</code> very successfully ports the whole HTML static source to a test TXT file. Now, PHDComics have a very simple page structure and the image is always linked after the same tag, ie. <code>&lt;td bgcolor=#FFFFFF align=center&gt;&lt;img id=comic name=comic src=http://www.phdcomics.com/comics/archive/</code> followed by the image name. This makes it very easy to &ldquo;grep&rdquo; the line containing these things. After that there is just very simple RegEX that is awesome in BASH.</p>
+<p><code>x="${file_line#*src=}"</code> successfully removes everything before and including &ldquo;src=&rdquo; from the URL. <code>x="${x%% *}"</code> removes everything after the URL. Hence, after this, we are just left with the URL of the image file in the variable <code>x</code>. This, along with the counter ie. <code>i</code>, is passed to the Python program <code>test.py</code>:</p>
+<pre data-lang="python"><code><span class="kn">import</span> <span class="nn">urllib</span>
+<span class="kn">import</span> <span class="nn">sys</span>
+<span class="n">count</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">url</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">urllib</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">.gif&quot;</span><span class="o">%</span><span class="n">count</span><span class="p">)</span></code></pre>
+<p>This saves all of the images in the directory, in a proper sequential order.</p>
+<p>An hour to write the code. 35 minutes to download all the files (..1776 images), and now I&rsquo;m off to convert the images to send to my Kindle. Whew!!</p>
+<p>BASH has this raw power, which i love. SO-SO much.!!</p>
   </div>
-  </div>
-  </body>
+
+  <nav class="postnav" aria-label="Previous and next posts">
+<span></span>    <a class="next" href="/blog/completingthegitgame.html"><small>Next</small><b>Completing The GitGame</b></a>
+    <a class="back" href="/blog/blog.html">All posts</a>
+  </nav>
+</article>
+
+<footer class="site-footer static">
+  <svg class="sig" viewBox="0 0 64 20" aria-hidden="true">
+    <path class="w" d="M 4 10 C 11 3, 18 3, 25 10 C 32 17, 39 17, 46 10"/>
+    <path class="s" d="M 4 10 L 54 10"/>
+    <path class="h" d="M 52.5 7.8 L 58 10 L 52.5 12.2 Z"/>
+  </svg>
+  <p>Ankit Vadehra. Hosted on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+  <p class="quote">&ldquo;The code is free, but it’s priceless.&rdquo;</p>
+</footer>
+<script src="/dust.js"></script>
+<script>
+(function () {
+  "use strict";
+  var line = document.getElementById("pline"), arrow = document.getElementById("parrow");
+  var len = line.getTotalLength(), pending = false;
+  function place() {
+    pending = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    var pt = line.getPointAtLength(p * len);
+    var x = (pt.x / 1000) * window.innerWidth;
+    arrow.style.transform = "translate(" + (x - 11) + "px," + (pt.y - 17) + "px)";
+    arrow.style.opacity = p >= 0.995 ? "1" : "0.8";
+  }
+  window.addEventListener("scroll", function () { if (!pending) { pending = true; requestAnimationFrame(place); } }, { passive: true });
+  window.addEventListener("resize", place);
+  place();
+})();
+</script>
+</body>
 </html>

@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Visualizing WhatsApp Chat History",
+    "url": "/blog/visualizingwhatsappchathistory.html",
+    "date": "2015-08-06",
+    "description": "Two small Python scripts to split chat logs into dates and messages, then plot who talks more, and about what.",
+    "tags": [
+      "python",
+      "matplotlib",
+      "viz"
+    ]
+  },
+  {
+    "title": "GOTO, a cd replacement tool for Linux",
+    "url": "/blog/gotoacdreplacementtoolforlinux.html",
+    "date": "2015-01-31",
+    "description": "Linux shell 'cd' replacement tool. cd on steroids, with a fuzzy file finder and a directory bookmark saver, written entirely in BASH.",
+    "tags": [
+      "bash",
+      "linux",
+      "tools"
+    ]
+  },
+  {
+    "title": "Completing The GitGame",
+    "url": "/blog/completingthegitgame.html",
+    "date": "2015-01-20",
+    "description": "A walkthrough of the GitHub \"git game\", a puzzle that teaches log, blame, diff, branches and tags one clue at a time. Spoilers.",
+    "tags": [
+      "git",
+      "games"
+    ]
+  },
+  {
+    "title": "Downloading PHDComics WebComics",
+    "url": "/blog/downloadingphdcomicswebcomics.html",
+    "date": "2015-01-15",
+    "description": "A simple BASH+Python script to sequentially download PHDComics comic strips, after the usual tools got a 403.",
+    "tags": [
+      "bash",
+      "python",
+      "scraping"
+    ]
+  }
+]

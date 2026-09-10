@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Two small Python scripts to split WhatsApp chat logs into dates and messages, then plot who talks more, and about what.">
+<meta name="description" content="Two small Python scripts to split chat logs into dates and messages, then plot who talks more, and about what.">
+<meta property="og:title" content="Visualizing WhatsApp Chat History">
+<meta property="og:description" content="Two small Python scripts to split chat logs into dates and messages, then plot who talks more, and about what.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ankitvad.github.io/blog/visualizingwhatsappchathistory.html">
 <title>Visualizing WhatsApp Chat History | Ankit Vadehra</title>
 <link rel="icon" href="/favicon1.ico">
+<link rel="alternate" type="application/rss+xml" title="Ankit Vadehra" href="/blog/feed.xml">
 <link rel="stylesheet" href="/tokens.css">
 
 <style>
-body {
-  min-height: 100%;
-  padding: 7vh 0 12vh;
-}
+body { min-height: 100%; padding: 7vh 0 3rem; }
 
-/* ---- the card becomes a page ---- */
 #card {
   width: min(var(--card-post), 92vw);
   margin: 0 auto;
   padding: var(--card-pad) var(--card-pad) calc(var(--card-pad) * 1.4);
 }
 
-/* ---- header ---- */
 h1 {
   font-family: var(--display);
   font-size: clamp(2rem, 7vmin, 3.2rem);
@@ -29,12 +29,7 @@ h1 {
   margin: 0.45em 0 0.35em;
   color: var(--accent);
 }
-.meta {
-  font-family: var(--display);
-  font-size: 0.85rem;
-  color: var(--nav);
-  line-height: 1.6;
-}
+.meta { font-family: var(--display); font-size: 0.85rem; color: var(--nav); line-height: 1.6; }
 .meta b { font-weight: normal; color: var(--ink); opacity: 0.6; }
 .meta a { color: var(--nav); }
 .meta a:hover { color: var(--accent); }
@@ -47,17 +42,16 @@ h1 {
   max-width: var(--read-measure);
   margin-top: 1.8em;
 }
-.body p { margin-bottom: 1em; }
+.body p, .body ul, .body ol { margin-bottom: 1em; }
+.body ul, .body ol { padding-left: 1.4em; }
+.body li { margin-bottom: 0.25em; }
 .body a { color: var(--accent); }
 .body a:hover, .body a:focus-visible { color: var(--ink); text-decoration: underline; }
-.body h2 {
-  font-family: var(--display);
-  font-size: 1.55em;
-  line-height: 1.1;
-  margin: 0.4em 0 0.5em;
-}
+.body h2 { font-family: var(--display); font-size: 1.55em; line-height: 1.1; margin: 0.4em 0 0.5em; }
+.body h3 { font-family: var(--display); font-size: 1.2em; line-height: 1.15; margin: 1.4em 0 0.4em; }
 .body strong { font-family: var(--display); font-weight: normal; }
 .body em { font-style: italic; }
+.body blockquote { border-left: 3px solid var(--accent); padding: 0.2em 1em; margin: 1.2em 0; opacity: 0.85; }
 .body code {
   font-family: var(--mono);
   font-size: 0.86em;
@@ -75,6 +69,7 @@ h1 {
   overflow-x: auto;
   font-size: 0.82em;
   line-height: 1.5;
+  tab-size: 4;
 }
 .body pre code { background: none; padding: 0; font-size: 1em; }
 .body pre[data-lang]::after {
@@ -85,39 +80,30 @@ h1 {
   font-size: 0.75em;
   color: var(--nav);
 }
-/* Pygments will emit these; the palette is the site's role colors */
-.k  { color: var(--contact-accent); }   /* keyword  */
-.s  { color: var(--about-accent); }     /* string   */
-.nb { color: var(--home-accent); }      /* builtin  */
-.c  { color: var(--nav); font-style: italic; }
-.nf { color: var(--networks-accent); }  /* function */
+/* Pygments tokens mapped to the site's role colors */
+.k, .kn, .kd, .kr, .kt, .ow { color: var(--contact-accent); }
+.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: var(--about-accent); }
+.nb, .bp, .kc { color: var(--home-accent); }
+.c, .c1, .cm, .cp, .cs, .ch { color: var(--nav); font-style: italic; }
+.nf, .fm, .nc, .nn { color: var(--networks-accent); }
+.nv, .vg, .vi { color: var(--blog-accent); }
+.m, .mi, .mf, .mh, .mo { color: var(--blog-accent); }
+.gp { color: var(--nav); }
 
 .body figure { margin: 1.4em 0 1.6em; }
 .body figure img { display: block; max-width: 100%; height: auto; border-radius: 2px; }
-.body figcaption {
-  font-family: var(--display);
-  font-size: 0.8em;
-  color: var(--nav);
-  margin-top: 0.5em;
-}
-.body .aside { opacity: 0.7; font-style: italic; }
+.body figcaption { font-family: var(--display); font-size: 0.8em; color: var(--nav); margin-top: 0.5em; }
+.body img { max-width: 100%; height: auto; }
 
-/* the AV wave replaces <hr> between sections */
 .wave-rule {
   display: block;
-  width: 110px;
-  height: 26px;
+  width: 110px; height: 26px;
   margin: 2.2em 0 1.4em;
-  stroke: var(--accent);
-  stroke-width: 4;
-  fill: none;
-  stroke-linecap: round;
+  stroke: var(--accent); stroke-width: 4; fill: none; stroke-linecap: round;
   opacity: 0.55;
 }
 
-/* ---- sign-off + footer ---- */
-.signoff { font-family: var(--display); margin-top: 1.5em; }
-
+/* ---- prev / next ---- */
 .postnav {
   margin-top: 3em;
   padding-top: 1.4em;
@@ -134,45 +120,27 @@ h1 {
 .postnav .next:hover { transform: translateX(0.3em); }
 .postnav small { display: block; font-family: var(--display); font-size: 0.72em; color: var(--nav); margin-bottom: 0.2em; }
 .postnav b { font-family: var(--display); font-weight: normal; }
+.postnav .back { grid-column: 1 / -1; font-family: var(--display); font-size: 0.8em; color: var(--nav); }
+.postnav .back:hover { color: var(--accent); transform: none; }
 
-.colophon {
-  margin-top: 2.4em;
-  font-family: var(--display);
-  font-size: 0.8rem;
-  color: var(--nav);
-  line-height: 1.8;
-}
-.colophon a:hover { color: var(--accent); }
-.colophon .row { display: flex; flex-wrap: wrap; gap: 1.1em; }
-.colophon .row a { color: var(--nav); }
-
-/* ---- progress: the arrow travels along the wave as you read ---- */
-#progress {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 34px;
-  z-index: 2;
-  pointer-events: none;
-}
+/* ---- progress: the arrow rides the wave as you read ---- */
+#progress { position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 2; pointer-events: none; }
 #progress svg { width: 100%; height: 100%; display: block; overflow: visible; }
 #progress .line { stroke: rgba(0,0,0,0.22); stroke-width: 2; fill: none; }
 #progress .arrow { fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
-
 
 @media (max-width: 600px) {
   .postnav { grid-template-columns: 1fr; }
   .postnav .next { text-align: left; }
   .postnav .next:hover { transform: translateX(0.3em); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .postnav a, .body pre { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .postnav a { transition: none; } }
 </style>
 </head>
 
 <body data-section="blog">
 
-<canvas id="dust" aria-hidden="true" data-count="36"></canvas>
+<canvas id="dust" aria-hidden="true" data-count="220" data-shapes="0"></canvas>
 
 <div id="progress" aria-hidden="true">
   <svg viewBox="0 0 1000 34" preserveAspectRatio="none">
@@ -192,102 +160,78 @@ h1 {
 
   <h1>Visualizing WhatsApp Chat History</h1>
   <p class="meta">
-    written on <b>06/08/2015</b>, about a 7 minute read<br>
-    <a href="/blog/blog.html#python">python</a>, <a href="/blog/blog.html#matplotlib">matplotlib</a>, <a href="/blog/blog.html#viz">viz</a>
-  </p>
+    written on <b>06/08/2015</b>, about a 8 minute read<br>
+<a href="/blog/blog.html#python">python</a>, <a href="/blog/blog.html#matplotlib">matplotlib</a>, <a href="/blog/blog.html#viz">viz</a>  </p>
 
   <div class="body">
-    <p>It's been quite some time since i wrote these scripts to visualize and analyze whatsapp chat histories. Now, considering the fact that i'm relatively free, looking for jobs and stuff i finally decided to write a new blog post (sure, nobody cares, but..but.. if someone likes this they could use this and further expand on it. YOLO and all that.). Clarifying first and for all, my laptop backups and memorycards are full of WhatsApp histories, but they are all encrypted <code>.bak</code> files and considering that i was a "Blackberry Boy" (the BIS internet plan), that made it impossible to send the <code>.txt</code> files to myself for analysis. Bummer. Bummer. Bummer.</p>
-
-    <p>Anyways, i just started asking my friends to send me the Chat history between us. Now, it was necessary to get chat histories from dudes who i've been talking to since the past 2-3 years (Needed Temporal Data, the more data points the better.). So, the problem with asking other people for WhatsApp chat history is that the text output is not standardized. Android guys have different format, Apple punks their own et cetra et cetra. Hence, i could not work with a single python script for all distinct types of data input. Anyways, i'll just explain 1 of the scripts i used, the one i used for the Apple Chat history.</p>
-
-    <p><strong>Word of Advice:</strong> It is better to install <a href="http://sublimetext.com/">SublimeText</a> text editor. Seriously. It is amazing, with its regex and library tools and also the multi-line cursor possibilities. Sure, Python regex can parse almost everything easily, but you still have to think about all the possible breaking points like line breaks and indentation. One can't think about all the errors that might creep up in the input data. So it is much better to just open the <code>.txt</code> data inputs in SublimeText and then glance at it and manually handle all the data errors that are there. Just saying. BASH/Python/Perl Script Ninjas can just ignore the advice and run their regexes.</p>
-
-    <svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg>
-    <h2>Problem Statement</h2>
-    <p>The idea is to visualize the Temporal Data ie. some data value plotted over a period of time. So, the data is collected through saving the Whatsapp Chat logs taken over a period of 1 Month to 2 Years. It has all the dates taken and then plotted as Message Count between the user ie. "Me" and "Friends".</p>
-
-    <svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg>
-    <h2>The Data</h2>
-    <p>The data is in the form of messages between people attached with the appropriate time and date stamps. The data is spread across different communication days.</p>
-
-<pre data-lang="txt"><code>05/12/12 10:50:12 AM: AV: Bhai, delhi has pollution.
+    <p>It&rsquo;s been quite some time since i wrote these scripts to visualize and analyze WhatsApp chat histories. Now, considering the fact that i&rsquo;m relatively free, looking for jobs and stuff, i finally decided to write a new blog post (sure, nobody cares, but..but.. if someone likes this they could use this and further expand on it. YOLO and all that.). Clarifying first and for all, my laptop backups and memory cards are full of WhatsApp histories, but they are all encrypted <code>.bak</code> files and considering that i was a &ldquo;Blackberry Boy&rdquo; (the BIS internet plan), that made it impossible to send the <code>.txt</code> files to myself for analysis. Bummer. Bummer. Bummer.</p>
+<p>Anyways, i just started asking my friends to send me the chat history between us. Now, it was necessary to get chat histories from dudes who i&rsquo;ve been talking to since the past 2-3 years (needed temporal data; the more data points the better). So, the problem with asking other people for WhatsApp chat history is that the text output is not standardized. Android guys have a different format, Apple punks their own, et cetera. Hence, i could not work with a single Python script for all distinct types of data input. I&rsquo;ll just explain one of the scripts i used, the one for the Apple chat history.</p>
+<p><strong>Word of Advice:</strong> It is better to install the <a href="http://sublimetext.com/">SublimeText</a> text editor. Seriously. It is amazing, with its regex and library tools and also the multi-line cursor possibilities. Sure, Python regex can parse almost everything easily, but you still have to think about all the possible breaking points like line breaks and indentation. One can&rsquo;t think about all the errors that might creep up in the input data. So it is much better to just open the <code>.txt</code> data inputs in SublimeText, glance at it and manually handle all the data errors that are there. Just saying. BASH/Python/Perl script ninjas can just ignore the advice and run their regexes.</p>
+<svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg><h2>Problem Statement</h2>
+<p>The idea is to visualize temporal data, ie. some data value plotted over a period of time. So, the data is collected by saving the WhatsApp chat logs taken over a period of 1 month to 2 years. It has all the dates taken and then plotted as message count between the user ie. &ldquo;Me&rdquo; and &ldquo;Friends&rdquo;.</p>
+<svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg><h2>The Data</h2>
+<p>The data is in the form of messages between people attached with the appropriate time and date stamps, spread across different communication days.</p>
+<pre data-lang="text"><code>05/12/12 10:50:12 AM: AV: Bhai, delhi has pollution.
 05/12/12 5:35:49 PM: ABC: Pollution ko maar goli. Thandi hai
 05/12/12 5:41:12 PM: AV: Lol... Vo to hain hee... Raat ko jaada.
 05/12/12 5:41:50 PM: AV: my parents they bought me the new one I wanted, Masst blackberry hain.</code></pre>
+<p>Here <code>AV</code> = Ankit Vadehra (ie. me) and <code>ABC</code> = a friend. We require the dates, ie. 15/03/13. Hence we distribute the dates in two files, one for each user. Then we can calculate the number of messages sent by each person and visualize them in temporal form. We also take the messages sent and construct word clouds so that we can see the most frequently used words. That&rsquo;s about it. The gist of what i&rsquo;m trying to do. No hi-fi nonsense. YOLO again!!</p>
+<svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg><h2>Mumbo-Jumbo, Coding..</h2>
+<p>The idea is to divide the project in two halves. Separate the chat history into dates and messages (since i&rsquo;m distributing the data by distinct dates, i&rsquo;m ignoring the timestamp attached with each message; consider only the date). The dates will help in visualizing the frequency of messages over a period of time and the messages are fed into an online word-cloud generator to see the most frequent words used. (The word cloud can also be generated using Python, but the online generators like Wordle etc. are much prettier. Ha Ha Ha Ha ;) )</p>
+<pre data-lang="python"><code><span class="n">me</span>  <span class="o">=</span> <span class="s2">&quot;Ankit Vadehra:&quot;</span>
+<span class="n">you</span> <span class="o">=</span> <span class="s2">&quot;ABC:&quot;</span>
 
-    <p>Here <code>AV</code> = Ankit Vadehra (ie. Me) and <code>ABC</code> = A Friend. We require the dates ie. 15/03/13. Hence we distribute the dates in two files, one for each user. Then we can calculate the number of messages sent by each person and visualize them in the temporal form. We also take the messages sent and then construct the word clouds so that we can see the most frequently used words. That's about it. The gist of what i'm trying to do. No Hi-Fi nonsense. YOLO-Again!!</p>
+<span class="n">ankit_date</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;ankit_date.txt&quot;</span><span class="p">,</span><span class="s2">&quot;w&quot;</span><span class="p">)</span>
+<span class="n">ABC_date</span>   <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;ABC_date.txt&quot;</span><span class="p">,</span><span class="s2">&quot;w&quot;</span><span class="p">)</span>
 
-    <svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg>
-    <h2>Mumbo-Jumbo, Coding..</h2>
-    <p>The idea is to divide the project in 2 halves. Separate the Chat-History into Dates and the Message (since i'm trying to distribute the data in the form of distinct dates, i'm ignoring the timestamp attached with each message; consider only the date). The Dates will help in visualizing the frequency of messages over a period of time and the messages are fed into the online word-cloud generator to see the most frequent words used. (The word cloud can also be generated using Python, but the online generators like wordly etc. are much prettier. Ha Ha Ha Ha ;) )</p>
-
-<pre data-lang="dates.py"><code>me  = <span class="s">"Ankit Vadehra:"</span>
-you = <span class="s">"ABC:"</span>
-
-ankit_date = <span class="nb">open</span>(<span class="s">"ankit_date.txt"</span>,<span class="s">"w"</span>)
-ABC_date   = <span class="nb">open</span>(<span class="s">"ABC_date.txt"</span>,<span class="s">"w"</span>)
-
-x = <span class="nb">open</span>(<span class="s">"ABC.txt"</span>,<span class="s">"r"</span>)
-y = x.readline().decode(<span class="s">'utf-8-sig'</span>).encode(<span class="s">'utf-8'</span>)
-<span class="k">while</span> y:
-  <span class="k">if</span> (me <span class="k">in</span> y):
-    temp = y.split(<span class="s">" "</span>,1)
-    ankit_date.write(temp[0]+<span class="s">"\n"</span>)
-  <span class="k">elif</span> (you <span class="k">in</span> y):
-    temp = y.split(<span class="s">" "</span>,1)
-    ABC_date.write(temp[0]+<span class="s">"\n"</span>)
-  y = x.readline().decode(<span class="s">'utf-8-sig'</span>).encode(<span class="s">'utf-8'</span>)</code></pre>
-
-    <p>Now, the explaining part. Here, ABC = my friend's name obscured for privacy and all that stuff, you know. The variables <code>me</code> and <code>you</code> are user specific. They need to contain the name in the chat history, however you get it in the <code>.txt</code> file. Now we gotta parse the chat history, line by line and separate the dates in different <code>.txt</code> files that will be used later for counting the number of messages per day and later for visualization. Now, i'm gonna quickly explain the Python <code>split</code> function here.</p>
-
-    <p>Let's say that the variable <code>y</code> contains each line in the chat file per iteration. So, <code>y = 13/10/13 10:20:28 pm: ABC: Python is nice</code>. Now, <code>temp = y.split(" ",1)</code> creates an array <code>temp</code>. It splits the data element in 2 parts, separated by the first blank space. Hence, we get:</p>
-
-<pre data-lang="txt"><code>temp[0] = 13/10/13
+<span class="n">x</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;ABC.txt&quot;</span><span class="p">,</span><span class="s2">&quot;r&quot;</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8-sig&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+<span class="k">while</span> <span class="n">y</span><span class="p">:</span>
+  <span class="k">if</span> <span class="p">(</span><span class="n">me</span> <span class="ow">in</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">temp</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ankit_date</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">temp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+  <span class="k">elif</span> <span class="p">(</span><span class="n">you</span> <span class="ow">in</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">temp</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ABC_date</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">temp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+  <span class="n">y</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8-sig&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span></code></pre>
+<p>Now, the explaining part. Here, ABC = my friend&rsquo;s name obscured for privacy and all that stuff, you know. The variables <code>me</code> and <code>you</code> are user specific. They need to contain the name in the chat history, however you get it in the <code>.txt</code> file. Now we gotta parse the chat history line by line and separate the dates into different <code>.txt</code> files that will be used later for counting the number of messages per day and for visualization. Let me quickly explain the Python <code>split</code> function here.</p>
+<p>Let&rsquo;s say that the variable <code>y</code> contains each line in the chat file per iteration, so <code>y = 13/10/13 10:20:28 pm: ABC: Python is nice</code>. Now, <code>temp = y.split(" ",1)</code> creates an array <code>temp</code>. It splits the line in two parts, separated by the first blank space. Hence, we get:</p>
+<pre data-lang="text"><code>temp[0] = 13/10/13
 temp[1] = 10:20:28 pm: ABC: Python is nice</code></pre>
-
-    <p>The <code>if</code> condition just states whether the name in the line is me-or-you, and then writes the dates, ie. <code>temp[0]</code>, in separate <code>.txt</code> files for the 2 users. After running this we get 2 outputs, <code>ankit_date.txt</code> and <code>ABC_date.txt</code>, and the output looks somewhat like this:</p>
-
-<pre data-lang="txt"><code>02/10/13
+<p>The <code>if</code> condition just checks whether the name in the line is me-or-you, and then writes the date, ie. <code>temp[0]</code>, to separate <code>.txt</code> files for the two users. After running this we get two outputs, <code>ankit_date.txt</code> and <code>ABC_date.txt</code>, which look somewhat like this:</p>
+<pre data-lang="text"><code>02/10/13
 13/10/13
 13/10/13
 13/10/13
 13/10/13
 ...</code></pre>
-
-    <p>These are all the dates at which i sent messages. The number of times a date occurs = number of messages sent on that particular date. Now, the second part is separating the messages and also cleaning them, removing all emoticons and unnecessary punctuation, so that all that remains is the proper words in the message.</p>
-
-<pre data-lang="messages.py"><code><span class="k">import</span> re
-b = <span class="nb">open</span>(<span class="s">"ABC.txt"</span>,<span class="s">"r"</span>)
-a = <span class="nb">open</span>(<span class="s">"messages.txt"</span>,<span class="s">"w"</span>)
-y = b.readline().decode(<span class="s">'utf-8-sig'</span>).encode(<span class="s">'utf-8'</span>)
-<span class="k">while</span> y:
-  <span class="k">if</span>(y != <span class="s">'\r\n'</span>):
-    temp = y.split(<span class="s">": "</span>,2)
-    x = temp[2]
-    x = re.sub(<span class="s">'([\:\;][\)\|\\\/dDOoPp\(\'\"][\(\)DOo]?)'</span>,<span class="s">''</span>,x)
-    x = re.sub(<span class="s">'[?\.#_]'</span>,<span class="s">''</span>,x)
-    x = re.sub(<span class="s">'[\s]+'</span>,<span class="s">' '</span>,x)
-    a.write(x+<span class="s">"\n"</span>)
-  y = b.readline()</code></pre>
-
-    <p>Here <code>temp = y.split(": ",2)</code> breaks the line into a timestamp-and-name part and a message part, and the three regex substitutions strip emoticons and stray punctuation. The output is a clean list of messages:</p>
-
-<pre data-lang="txt"><code>Can Python be used to design and implement Frontend design of websites, or only backend/server support
+<p>These are all the dates on which i sent messages. The number of times a date occurs = number of messages sent on that date.</p>
+<p>Now, the second part is separating the messages and cleaning them, removing all emoticons and unnecessary punctuation, so that all that remains is the proper words in the message.</p>
+<pre data-lang="python"><code><span class="kn">import</span> <span class="nn">re</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;ABC.txt&quot;</span><span class="p">,</span><span class="s2">&quot;r&quot;</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;messages.txt&quot;</span><span class="p">,</span><span class="s2">&quot;w&quot;</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8-sig&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+<span class="k">while</span> <span class="n">y</span><span class="p">:</span>
+  <span class="k">if</span><span class="p">(</span><span class="n">y</span> <span class="o">!=</span> <span class="s1">&#39;</span><span class="se">\r\n</span><span class="s1">&#39;</span><span class="p">):</span>
+    <span class="n">temp</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;: &quot;</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;([\:\;][\)\|</span><span class="se">\\</span><span class="s1">\/dDOoPp\(</span><span class="se">\&#39;\&quot;</span><span class="s1">][\(\)DOo]?)&#39;</span><span class="p">,</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;[?\.#_]&#39;</span><span class="p">,</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;[\s]+&#39;</span><span class="p">,</span><span class="s1">&#39; &#39;</span><span class="p">,</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+  <span class="n">y</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span></code></pre>
+<p>Here <code>temp = y.split(": ",2)</code> breaks the line into a timestamp-and-name part and a message part, and the three regex substitutions strip emoticons and stray punctuation. The output is a clean list of messages:</p>
+<pre data-lang="text"><code>Can Python be used to design and implement Frontend design of websites, or only backend/server support
 I know PHP does both, backend+frontend
 Web2py and django frontend design kar sakte hain kya
 I guess Django is a framework and lets u do that</code></pre>
-
-    <p class="aside">PS: This message is way old, like mid-2012. I was a newbie and didn't know jack about web-application development, so, Yeah..</p>
-
-    <p>Now, we have to calculate the number of times a date has occurred. For that we will use Python's <code>Counter</code>.</p>
-
-<pre data-lang="count.py"><code>x = <span class="nb">open</span>(<span class="s">"dates.txt"</span>,<span class="s">'r'</span>)
-y = x.read()
-<span class="k">from</span> collections <span class="k">import</span> Counter
-<span class="k">print</span> Counter(y.split(<span class="s">'\n'</span>))</code></pre>
-
-<pre data-lang="output"><code>29/04/2015 120
+<p><em>PS: This message is way old, like mid-2012. I was a newbie and didn&rsquo;t know jack about web-application development, so, Yeah..</em></p>
+<p>Now we have to count the number of times a date has occurred. For that we use Python&rsquo;s <code>Counter</code>.</p>
+<pre data-lang="python"><code><span class="n">x</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;dates.txt&quot;</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="kn">from</span> <span class="nn">collections</span> <span class="kn">import</span> <span class="n">Counter</span>
+<span class="nb">print</span> <span class="n">Counter</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">))</span></code></pre>
+<pre data-lang="text"><code>29/04/2015 120
 23/04/2015 34
 15/04/2015 25
 29/03/2015 15
@@ -296,98 +240,66 @@ y = x.read()
 22/04/2015 6
 30/04/2015 3
 30/03/2015 1</code></pre>
+<p>To convert simple stuff like 15 → 2015, we use the find-and-replace feature of SublimeText, because it&rsquo;s just so awesome.</p>
+<svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg><h2>Visualizing the Temporal Data</h2>
+<p>We use Matplotlib for a simple temporal plot of the message count against the dates.</p>
+<pre data-lang="python"><code><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">matplotlib.dates</span> <span class="k">as</span> <span class="nn">mdates</span>
 
-    <p>To convert some simple stuff like 15 → 2015, we will use the find-and-replace feature of SublimeText, because it's just so awesome.</p>
-
-    <svg class="wave-rule" viewBox="0 0 110 26" aria-hidden="true"><path d="M 4 13 C 18 -2, 32 -2, 46 13 C 60 28, 74 28, 88 13 C 95 5, 102 5, 106 13"/></svg>
-    <h2>Visualizing the Temporal Data</h2>
-    <p>We use the Python-Matplotlib library for simple temporal printing of the message count with respect to the dates.</p>
-
-<pre data-lang="plot.py"><code><span class="k">import</span> numpy <span class="k">as</span> np
-<span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt
-<span class="k">import</span> matplotlib.dates <span class="k">as</span> mdates
-
-days, messages = np.loadtxt(<span class="s">"ankit_count.csv"</span>, unpack=<span class="nb">True</span>,
-        converters={ 0: mdates.strpdate2num(<span class="s">'%d/%m/%Y'</span>)})
-days2, messages2 = np.loadtxt(<span class="s">"ABC_count.csv"</span>, unpack=<span class="nb">True</span>,
-        converters={ 0: mdates.strpdate2num(<span class="s">'%d/%m/%Y'</span>)})
-plt.xlabel(<span class="s">'Date'</span>)
-plt.ylabel(<span class="s">'Message Count'</span>)
-plt.plot_date(x=days, y=messages,color=<span class="s">'m'</span>,label=<span class="s">'Me'</span>,linestyle=<span class="s">':'</span>)
-plt.plot_date(x=days2, y=messages2,color=<span class="s">'c'</span>,label=<span class="s">'Friend'</span>,linestyle=<span class="s">'-.'</span>)
-plt.legend()
-plt.show()</code></pre>
-
-    <p>This is pretty much self-sufficient and we end up with the following outputs:</p>
-
-    <figure>
-      <img src="https://ankitvad.github.io/blog/2-1.jpeg" alt="Line plot of daily message counts, me versus friend, over several months" loading="lazy">
-      <figcaption>Messages per day, over a few months.</figcaption>
-    </figure>
-    <figure>
-      <img src="https://ankitvad.github.io/blog/2-2.jpeg" alt="Second line plot of daily message counts for a different chat" loading="lazy">
-      <figcaption>Same plot for a second chat.</figcaption>
-    </figure>
-    <figure>
-      <img src="https://ankitvad.github.io/blog/1-3.png" alt="Word cloud of the most frequent words in the chat" loading="lazy">
-      <figcaption>The word cloud, made with an online generator because it's prettier.</figcaption>
-    </figure>
-
-    <p>This is what i did, and that's about it. Find the accompanying code files on my GitHub profile: <a href="https://github.com/ankitvad/VisualizeWhatsAppChatHistory">Visualize WhatsApp Chat History</a>.</p>
-    <p>Next step, visualizing my Google History and clustering it on the basis of title similarity.. Laters..</p>
-    <p class="signoff">–Ankit Vadehra</p>
+<span class="n">days</span><span class="p">,</span> <span class="n">messages</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ankit_count.csv&quot;</span><span class="p">,</span> <span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">converters</span><span class="o">=</span><span class="p">{</span> <span class="mi">0</span><span class="p">:</span> <span class="n">mdates</span><span class="o">.</span><span class="n">strpdate2num</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%d</span><span class="s1">/%m/%Y&#39;</span><span class="p">)})</span>
+<span class="n">days2</span><span class="p">,</span> <span class="n">messages2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;ABC_count.csv&quot;</span><span class="p">,</span> <span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">converters</span><span class="o">=</span><span class="p">{</span> <span class="mi">0</span><span class="p">:</span> <span class="n">mdates</span><span class="o">.</span><span class="n">strpdate2num</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%d</span><span class="s1">/%m/%Y&#39;</span><span class="p">)})</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Date&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Message Count&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot_date</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">days</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;m&#39;</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">&#39;Me&#39;</span><span class="p">,</span><span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot_date</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">days2</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">messages2</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;c&#39;</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">&#39;Friend&#39;</span><span class="p">,</span><span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-.&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+<p>This is pretty much self-sufficient and we end up with the following outputs:</p>
+<figure><img alt="Line plot of daily message counts, me versus friend, over several months" src="/static/img/2-1.jpeg" /><figcaption>Messages per day, over a few months.</figcaption></figure>
+<figure><img alt="Second line plot of daily message counts for a different chat" src="/static/img/2-2.jpeg" /><figcaption>Same plot for a second chat.</figcaption></figure>
+<figure><img alt="Word cloud of the most frequent words in the chat" src="/static/img/1-3.png" /><figcaption>The word cloud, made with an online generator because it&rsquo;s prettier.</figcaption></figure>
+<p>This is what i did, and that&rsquo;s about it. Find the accompanying code on my GitHub: <a href="https://github.com/ankitvad/VisualizeWhatsAppChatHistory">Visualize WhatsApp Chat History</a>.</p>
+<p>Next step, visualizing my Google history and clustering it on the basis of title similarity.. Laters..</p>
+<p>–Ankit Vadehra</p>
   </div>
 
   <nav class="postnav" aria-label="Previous and next posts">
-    <a class="prev" href="/blog/gotoacdreplacementtoolforlinux.html">
-      <small>Previous</small>
-      <b>GOTO, a cd replacement tool for Linux</b>
-    </a>
-    <span class="next" aria-hidden="true"></span>
+    <a class="prev" href="/blog/gotoacdreplacementtoolforlinux.html"><small>Previous</small><b>GOTO, a cd replacement tool for Linux</b></a>
+<span></span>    <a class="back" href="/blog/blog.html">All posts</a>
   </nav>
-
-  <div class="colophon">
-    Blog powered using <a href="https://github.com/ankitvad/caffeinepost">CaffeinePost</a>
-    <div class="row">
-      <a href="https://github.com/ankitvad">GitHub</a>
-      <a href="https://www.linkedin.com/in/ankitvad">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=CTsp_E4AAAAJ">Scholar</a>
-      <a href="https://www.twitter.com/ankitvad">Twitter</a>
-    </div>
-  </div>
 </article>
 
-
+<footer class="site-footer static">
+  <svg class="sig" viewBox="0 0 64 20" aria-hidden="true">
+    <path class="w" d="M 4 10 C 11 3, 18 3, 25 10 C 32 17, 39 17, 46 10"/>
+    <path class="s" d="M 4 10 L 54 10"/>
+    <path class="h" d="M 52.5 7.8 L 58 10 L 52.5 12.2 Z"/>
+  </svg>
+  <p>Ankit Vadehra. Hosted on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+  <p class="quote">&ldquo;The code is free, but it’s priceless.&rdquo;</p>
+</footer>
 <script src="/dust.js"></script>
 <script>
 (function () {
   "use strict";
-
-  /* ---- progress arrow rides the sine line ---- */
-  var line = document.getElementById("pline");
-  var arrow = document.getElementById("parrow");
-  var len = line.getTotalLength();
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var pending = false;
-
+  var line = document.getElementById("pline"), arrow = document.getElementById("parrow");
+  var len = line.getTotalLength(), pending = false;
   function place() {
     pending = false;
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     var pt = line.getPointAtLength(p * len);
-    /* the path is in a 1000-wide viewBox stretched to the viewport */
     var x = (pt.x / 1000) * window.innerWidth;
     arrow.style.transform = "translate(" + (x - 11) + "px," + (pt.y - 17) + "px)";
-    /* the arrowhead "lands" (fills in) when the read is done */
     arrow.style.opacity = p >= 0.995 ? "1" : "0.8";
   }
-  window.addEventListener("scroll", function () {
-    if (!pending) { pending = true; requestAnimationFrame(place); }
-  }, { passive: true });
+  window.addEventListener("scroll", function () { if (!pending) { pending = true; requestAnimationFrame(place); } }, { passive: true });
   window.addEventListener("resize", place);
   place();
-
 })();
 </script>
 </body>

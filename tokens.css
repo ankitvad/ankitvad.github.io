@@ -106,6 +106,10 @@ a { color: var(--ink); text-decoration: none; }
   border-radius: var(--card-radius);
 }
 
+/* scrolling inside a card never shows a scrollbar */
+.panel { scrollbar-width: none; }
+.panel::-webkit-scrollbar { display: none; }
+
 /* the small grey nav row that lives at the top of every panel */
 .mini {
   display: flex;

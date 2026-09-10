@@ -1,86 +1,111 @@
-# ankitvad.github.io
+# How to update and deploy this site
 
-Personal site. Content lives in `content/`, templates in `templates/`,
-`build.py` renders them into `index.html` (and, from Phase 3, `blog/`).
-CaffeinePost v2 will take over `build.py`'s job; the layout is already
-the one it expects.
+Content lives in `content/` and `posts/`. `build.py` renders it into
+`index.html` and `blog/`. GitHub Pages serves the result as-is.
+CaffeinePost v2 will replace `build.py`; the layout is already the one it expects.
 
 ## Layout
 
-    caffeinepost.toml   settings CaffeinePost v2 will read (unused for now)
-    content/            what you edit
+    caffeinepost.toml   settings CaffeinePost v2 will read
+    content/            site text you edit
       site.yaml           name, tagline, footer credits + quote, social links
       home.md             tagline under your name
-      about.md            About panel, plain Markdown
+      about.md            About panel (Markdown)
       networks.yaml       Networks list
       contact.yaml        Contact intro + list
       panda.md            the panda panel
-    templates/          Jinja templates (index.html, _footer.html)
-    posts/              blog posts as Markdown (Phase 3)
-    drafts/             unpublished posts, never built (Phase 3)
-    static/img/         post images (Phase 3)
-    fonts/              literata-*.woff2 (self-hosted)
-    tokens.css          every color, font and size. Change the site here.
+      projects.yaml       Projects page
+    posts/              blog posts, one Markdown file each
+    drafts/             unpublished posts; built only with --drafts, never pushed
+    templates/          Jinja templates: index, blog, post, projects, _footer
+    static/img/         post images
+    fonts/              Literata (self-hosted)
+    tokens.css          every color, font and size
     dust.js             the background
-    build.py            renders content -> HTML
-    index.html          GENERATED. Don't edit by hand.
-    blog/               blog pages (mock for now; regenerated in Phase 3)
-
-## Files you must add from your old site (not in this bundle)
-
-    bg.png
-    favicon1.ico
-    wwf_logo_evolution.jpg
-    code-light-webfont.woff   code-light-webfont.ttf
-    code-bold-webfont.woff    code-bold-webfont.ttf
-
-All at the repo root, next to tokens.css.
+    build.py            renders everything
+    index.html, blog/   GENERATED. Never edit by hand.
 
 ## One-time setup
 
-    pip3 install jinja2 markdown pyyaml
+    pip3 install jinja2 markdown pyyaml pygments
 
-## Updating the site
+## Editing the site
 
-1. Edit a file in `content/`. Examples:
-   - change About text:            content/about.md
-   - add/remove a network link:    content/networks.yaml
-   - change the footer quote:      content/site.yaml -> footer.quote
-   - credit CaffeinePost later:    content/site.yaml -> footer.credits
-2. Rebuild:                        python3 build.py
-3. Preview locally:                python3 -m http.server 8000
-   then open http://localhost:8000/
-4. Commit and push (see below). GitHub Pages serves the files as-is.
-
-## Hosting on GitHub Pages
-
-The repo name `ankitvad.github.io` is what makes GitHub serve it at the
-root URL. Pages serves whatever is on the `main` branch, no build step.
-
-First time (replacing the current site):
-
-    cd ankitvad.github.io            # your existing clone
-    git checkout -b redesign         # keep main untouched while you check
-    # copy this bundle's files in, add the files listed above
+    # change something in content/ or posts/, then:
     python3 build.py
-    git add -A
-    git commit -m "Redesign: content-driven home, tokens, new blog styling"
-    git push -u origin redesign
+    python3 -m http.server 8000        # open http://localhost:8000/
+    git add -A && git commit -m "..." && git push
 
-Open the repo on GitHub -> Settings -> Pages -> set the branch to
-`redesign` to preview it live at https://ankitvad.github.io, or just
-review locally. When happy:
+## Writing a post
 
-    git checkout main
-    git merge redesign
-    git push
+Create `posts/YYYY-MM-DD-slug.md`:
 
-Every later update is: edit content -> python3 build.py -> git commit -> git push.
-The site refreshes within a minute or so.
+    ---
+    title: My Post Title
+    date: 2026-09-10
+    slug: mypost                      # becomes /blog/mypost.html
+    description: One sentence shown on the index and in the RSS feed.
+    tags: [python, tools]
+    ---
+
+    Body in Markdown. Paragraphs, **bold**, *italic*, [links](https://...).
+
+    ## Sections
+    An "## " heading gets the wave rule above it automatically.
+
+    ```python
+    code = "fenced blocks are highlighted; the language becomes the label"
+    ```
+
+    ![Alt text](/static/img/picture.png)
+    *An italic line right after an image becomes its caption.*
+
+Put images in `static/img/`. Reading time, prev/next, the year grouping,
+tag filter, `feed.xml` and `recent-posts.json` are all generated.
+
+Not ready to publish? Put the file in `drafts/` instead (or add `draft: true`
+to the front matter). `python3 build.py --drafts` renders it locally;
+a plain `python3 build.py` ignores it, and `drafts/` is git-ignored.
 
 ## Changing the look
 
-`tokens.css` is the only file with colors, fonts and sizes. Field colors
-per section are at the top (`--home`, `--about`, ...). Background density
-is the `data-count` attribute on the `<canvas id="dust">` tag in each
-template; set `data-edges="0"` to turn off the constellation lines.
+`tokens.css` only. Section colors are at the top (`--home`, `--about`,
+`--blog`...).
+
+The background ("sand") is `dust.js`, configured by attributes on each
+template's `<canvas id="dust">`:
+
+    data-count="700"    number of specks
+    data-shapes="1"     "0" disables gathering into shapes (posts use 0)
+    data-idle="AV"      shape formed when idle: "AV", "panda", a letter, or ""
+
+Hover blooms specks, click ripples them, press-and-drag stirs them.
+Home forms the section's letter on each panel change; the blog index forms
+a post's first letter on hover. From JS: `window.dust.form("X")`,
+`window.dust.release()`, `window.dust.ripple(x, y)`.
+
+## Deploying
+
+The repo name `ankitvad.github.io` makes GitHub serve `master` at the root
+URL with no build step. Work on a branch, preview, merge:
+
+    git checkout redesign
+    # ... edit, python3 build.py, commit, push ...
+    # Preview live: GitHub -> Settings -> Pages -> Branch: redesign
+    git checkout master && git merge redesign && git push
+    # then set Pages back to master
+
+## When CaffeinePost v2 arrives
+
+Add it to the footer credits in `content/site.yaml`:
+
+    footer:
+      credits:
+        - label: GitHub Pages
+          url: https://pages.github.com/
+          verb: Hosted on
+        - label: CaffeinePost
+          url: https://github.com/ankitvad/caffeinepost
+          verb: written with
+
+and rebuild. `build.py` can then be deleted.

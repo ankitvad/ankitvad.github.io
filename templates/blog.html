@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ site.name }}. {{ site.tagline }}">
+<title>Blog | {{ site.name }}</title>
+<link rel="icon" href="/favicon1.ico">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/blog/feed.xml">
+<link rel="stylesheet" href="/tokens.css">
+
+<style>
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4.5rem;
+}
+#card {
+  width: min(var(--card-index), 92vw);
+  height: min(780px, 84svh);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.panel {
+  flex: 1;
+  padding: 0 var(--card-pad) var(--card-pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1rem, 2.4vmin, 1.15rem);
+  line-height: 1.5;
+}
+.panel .mini {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--card-pad) 0 0.6em;
+  background: var(--paper) url("/bg.png") repeat;
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 9vmin, 4rem);
+  line-height: 0.95;
+  margin: 0.35em 0 0.15em;
+  color: var(--accent);
+}
+.tagline { opacity: 0.65; font-style: italic; margin-bottom: 1.2em; }
+
+/* ---- tag filter ---- */
+.tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 0.7em;
+  margin-bottom: 1.6em;
+  font-family: var(--display);
+  font-size: 0.75em;
+}
+.tags-bar button {
+  border: 1px solid var(--rule);
+  background: none;
+  color: var(--nav);
+  font: inherit;
+  padding: 0.15em 0.6em;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.tags-bar button:hover { color: var(--accent); border-color: var(--accent); }
+.tags-bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---- year groups ---- */
+.year {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+  gap: 0.4em 1.2em;
+  margin-bottom: 1.8em;
+}
+.year > h3 {
+  grid-column: 1 / -1;
+  font-family: var(--display);
+  font-size: 0.8em;
+  color: var(--nav);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.3em;
+  margin-bottom: 0.4em;
+}
+.year time {
+  font-family: var(--display);
+  font-size: 0.78em;
+  color: var(--nav);
+  padding-top: 0.3em;
+  white-space: nowrap;
+}
+.post { display: block; padding: 0.15em 0 0.55em; transition: transform 0.15s; }
+.post:hover, .post:focus-visible { transform: translateX(0.3em); }
+.post b {
+  display: block;
+  font-family: var(--display);
+  font-weight: normal;
+  font-size: 1.15em;
+  line-height: 1.15;
+  transition: color 0.15s;
+}
+.post:hover b, .post:focus-visible b { color: var(--accent); }
+.post small { display: block; font-size: 0.92em; opacity: 0.75; margin-top: 0.15em; }
+.post .tags { display: block; font-family: var(--display); font-size: 0.7em; color: var(--nav); margin-top: 0.3em; }
+.year.hidden, time.hidden, .post.hidden { display: none; }
+
+.feed { font-family: var(--display); font-size: 0.75em; color: var(--nav); }
+.feed a:hover { color: var(--accent); }
+
+@media (max-width: 480px) {
+  .year { grid-template-columns: 1fr; gap: 0; }
+  .year time { padding-top: 0.6em; }
+}
+</style>
+</head>
+
+<body data-section="blog">
+
+<canvas id="dust" aria-hidden="true" data-count="450" data-shapes="1" data-idle="AV"></canvas>
+
+<div id="card" class="card">
+  <section class="panel" aria-label="Blog">
+    <div class="mini">
+      <a href="/">Home</a>
+      <a href="/blog/projects.html">Projects</a>
+      <a href="/#about">About</a>
+    </div>
+
+    <h2>Blog</h2>
+    <p class="tagline">{{ site.tagline }}</p>
+
+    {% if tags %}
+    <div class="tags-bar" role="group" aria-label="Filter by tag">
+      <button type="button" data-tag="" aria-pressed="true">all</button>
+      {% for t in tags %}<button type="button" data-tag="{{ t }}" aria-pressed="false">{{ t }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% for year, group in years %}
+    <div class="year" data-year="{{ year }}">
+      <h3>{{ year }}</h3>
+      {% for p in group %}
+      <time datetime="{{ p.date.isoformat() }}" data-tags="{{ p.tags | join(' ') }}">{{ p.date_str }}</time>
+      <a class="post" href="{{ p.url }}" data-tags="{{ p.tags | join(' ') }}">
+        <b>{{ p.title }}</b>
+        {% if p.description %}<small>{{ p.description }}</small>{% endif %}
+        {% if p.tags %}<span class="tags">{{ p.tags | join(', ') }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <p class="feed"><a href="/blog/feed.xml">RSS feed</a></p>
+  </section>
+</div>
+
+{% include "_footer.html" %}
+
+<script src="/dust.js"></script>
+<script>
+(function () {
+  "use strict";
+  document.querySelectorAll(".post").forEach(function (a) {
+    a.addEventListener("pointerenter", function () {
+      if (window.dust) window.dust.form(a.querySelector("b").textContent.trim().charAt(0));
+    });
+    a.addEventListener("pointerleave", function () { window.dust && window.dust.release(); });
+  });
+
+  /* tag filter: hides posts (and their dates and empty years) that lack the tag */
+  var buttons = document.querySelectorAll(".tags-bar button");
+  function apply(tag) {
+    document.querySelectorAll("[data-tags]").forEach(function (el) {
+      var has = !tag || (" " + el.dataset.tags + " ").indexOf(" " + tag + " ") !== -1;
+      el.classList.toggle("hidden", !has);
+    });
+    document.querySelectorAll(".year").forEach(function (y) {
+      y.classList.toggle("hidden", !y.querySelector(".post:not(.hidden)"));
+    });
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tag === tag)); });
+    history.replaceState(null, "", tag ? "#" + tag : location.pathname);
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.tag); }); });
+  var initial = location.hash.slice(1);
+  if (initial && document.querySelector('.tags-bar button[data-tag="' + initial + '"]')) apply(initial);
+})();
+</script>
+</body>
+</html>

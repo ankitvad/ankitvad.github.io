@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Ankit Vadehra</title>
+  <link>https://ankitvad.github.io/blog/blog.html</link>
+  <description>Thoughts and Musings.</description>
+  <item>
+    <title>Visualizing WhatsApp Chat History</title>
+    <link>https://ankitvad.github.io/blog/visualizingwhatsappchathistory.html</link>
+    <guid>https://ankitvad.github.io/blog/visualizingwhatsappchathistory.html</guid>
+    <pubDate>Thu, 06 Aug 2015 00:00:00 +0000</pubDate>
+    <description>Two small Python scripts to split chat logs into dates and messages, then plot who talks more, and about what.</description>
+  </item>
+  <item>
+    <title>GOTO, a cd replacement tool for Linux</title>
+    <link>https://ankitvad.github.io/blog/gotoacdreplacementtoolforlinux.html</link>
+    <guid>https://ankitvad.github.io/blog/gotoacdreplacementtoolforlinux.html</guid>
+    <pubDate>Sat, 31 Jan 2015 00:00:00 +0000</pubDate>
+    <description>Linux shell &#x27;cd&#x27; replacement tool. cd on steroids, with a fuzzy file finder and a directory bookmark saver, written entirely in BASH.</description>
+  </item>
+  <item>
+    <title>Completing The GitGame</title>
+    <link>https://ankitvad.github.io/blog/completingthegitgame.html</link>
+    <guid>https://ankitvad.github.io/blog/completingthegitgame.html</guid>
+    <pubDate>Tue, 20 Jan 2015 00:00:00 +0000</pubDate>
+    <description>A walkthrough of the GitHub &quot;git game&quot;, a puzzle that teaches log, blame, diff, branches and tags one clue at a time. Spoilers.</description>
+  </item>
+  <item>
+    <title>Downloading PHDComics WebComics</title>
+    <link>https://ankitvad.github.io/blog/downloadingphdcomicswebcomics.html</link>
+    <guid>https://ankitvad.github.io/blog/downloadingphdcomicswebcomics.html</guid>
+    <pubDate>Thu, 15 Jan 2015 00:00:00 +0000</pubDate>
+    <description>A simple BASH+Python script to sequentially download PHDComics comic strips, after the usual tools got a 403.</description>
+  </item>
+</channel></rss>

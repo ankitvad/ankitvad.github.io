@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ankit Vadehra — Blog. Thoughts and Musings.">
+<meta name="description" content="Ankit Vadehra. Thoughts and Musings.">
 <title>Blog | Ankit Vadehra</title>
 <link rel="icon" href="/favicon1.ico">
+<link rel="alternate" type="application/rss+xml" title="Ankit Vadehra" href="/blog/feed.xml">
 <link rel="stylesheet" href="/tokens.css">
 
 <style>
@@ -14,25 +15,30 @@ body {
   overflow: hidden;
   display: grid;
   place-items: center;
+  padding-bottom: 4.5rem;
 }
-
-/* the window grows for the blog; the card scrolls, the page doesn't */
 #card {
   width: min(var(--card-index), 92vw);
-  height: min(780px, 88svh);
+  height: min(780px, 84svh);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 .panel {
   flex: 1;
-  padding: var(--card-pad);
+  padding: 0 var(--card-pad) var(--card-pad);
   overflow-y: auto;
   overscroll-behavior: contain;
-  font-size: clamp(1rem, 2.4vmin, 1.2rem);
-  line-height: 1.35;
+  font-size: clamp(1rem, 2.4vmin, 1.15rem);
+  line-height: 1.5;
 }
-.panel .mini { position: sticky; top: 0; }
+.panel .mini {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--card-pad) 0 0.6em;
+  background: var(--paper) url("/bg.png") repeat;
+}
 
 h2 {
   font-family: var(--display);
@@ -41,7 +47,28 @@ h2 {
   margin: 0.35em 0 0.15em;
   color: var(--accent);
 }
-.tagline { opacity: 0.6; font-style: italic; margin-bottom: 1.6em; }
+.tagline { opacity: 0.65; font-style: italic; margin-bottom: 1.2em; }
+
+/* ---- tag filter ---- */
+.tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 0.7em;
+  margin-bottom: 1.6em;
+  font-family: var(--display);
+  font-size: 0.75em;
+}
+.tags-bar button {
+  border: 1px solid var(--rule);
+  background: none;
+  color: var(--nav);
+  font: inherit;
+  padding: 0.15em 0.6em;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.tags-bar button:hover { color: var(--accent); border-color: var(--accent); }
+.tags-bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ---- year groups ---- */
 .year {
@@ -66,11 +93,7 @@ h2 {
   padding-top: 0.3em;
   white-space: nowrap;
 }
-.post {
-  display: block;
-  padding: 0.15em 0 0.55em;
-  transition: transform 0.15s;
-}
+.post { display: block; padding: 0.15em 0 0.55em; transition: transform 0.15s; }
 .post:hover, .post:focus-visible { transform: translateX(0.3em); }
 .post b {
   display: block;
@@ -81,31 +104,12 @@ h2 {
   transition: color 0.15s;
 }
 .post:hover b, .post:focus-visible b { color: var(--accent); }
-.post small {
-  display: block;
-  font-size: 0.92em;
-  opacity: 0.75;
-  margin-top: 0.15em;
-}
-.post .tags {
-  display: block;
-  font-family: var(--display);
-  font-size: 0.7em;
-  color: var(--nav);
-  margin-top: 0.3em;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.post:hover .tags, .post:focus-visible .tags { opacity: 1; }
-@media (hover: none) { .post .tags { opacity: 1; } }
+.post small { display: block; font-size: 0.92em; opacity: 0.75; margin-top: 0.15em; }
+.post .tags { display: block; font-family: var(--display); font-size: 0.7em; color: var(--nav); margin-top: 0.3em; }
+.year.hidden, time.hidden, .post.hidden { display: none; }
 
-.powered {
-  font-family: var(--display);
-  font-size: 0.75em;
-  color: var(--nav);
-  margin-top: 1em;
-}
-.powered a:hover { color: var(--accent); }
+.feed { font-family: var(--display); font-size: 0.75em; color: var(--nav); }
+.feed a:hover { color: var(--accent); }
 
 @media (max-width: 480px) {
   .year { grid-template-columns: 1fr; gap: 0; }
@@ -116,7 +120,7 @@ h2 {
 
 <body data-section="blog">
 
-<canvas id="dust" aria-hidden="true" data-count="90"></canvas>
+<canvas id="dust" aria-hidden="true" data-count="450" data-shapes="1" data-idle="AV"></canvas>
 
 <div id="card" class="card">
   <section class="panel" aria-label="Blog">
@@ -129,52 +133,80 @@ h2 {
     <h2>Blog</h2>
     <p class="tagline">Thoughts and Musings.</p>
 
-    <div class="year">
-      <h3>2015</h3>
-
-      <time datetime="2015-08-06">06/08/2015</time>
-      <a class="post" href="/blog/visualizingwhatsappchathistory.html">
-        <b>Visualizing WhatsApp Chat History</b>
-        <small>Two small Python scripts to split chat logs into dates and messages, then plot who talks more, and about what.</small>
-        <span class="tags">python, matplotlib, viz</span>
-      </a>
-
-      <time datetime="2015-01-31">31/01/2015</time>
-      <a class="post" href="/blog/gotoacdreplacementtoolforlinux.html">
-        <b>GOTO, a cd replacement tool for Linux</b>
-        <small>Linux shell 'cd' replacement tool. cd on steroids, with fuzzy file finder and a directory bookmark saver.</small>
-        <span class="tags">bash, linux, tools</span>
-      </a>
-
-      <time datetime="2015-01-20">20/01/2015</time>
-      <a class="post" href="/blog/completingthegitgame.html">
-        <b>Completing The GitGame</b>
-        <small>The GitHub "git" game. It's really fun.</small>
-        <span class="tags">git</span>
-      </a>
-
-      <time datetime="2015-01-15">15/01/2015</time>
-      <a class="post" href="/blog/downloadingphdcomicswebcomics.html">
-        <b>Downloading PHDComics WebComics</b>
-        <small>A simple BASH+Python script to sequentially download PHDComics comic strips.</small>
-        <span class="tags">bash, python</span>
-      </a>
+    <div class="tags-bar" role="group" aria-label="Filter by tag">
+      <button type="button" data-tag="" aria-pressed="true">all</button>
+<button type="button" data-tag="bash" aria-pressed="false">bash</button>
+<button type="button" data-tag="games" aria-pressed="false">games</button>
+<button type="button" data-tag="git" aria-pressed="false">git</button>
+<button type="button" data-tag="linux" aria-pressed="false">linux</button>
+<button type="button" data-tag="matplotlib" aria-pressed="false">matplotlib</button>
+<button type="button" data-tag="python" aria-pressed="false">python</button>
+<button type="button" data-tag="scraping" aria-pressed="false">scraping</button>
+<button type="button" data-tag="tools" aria-pressed="false">tools</button>
+<button type="button" data-tag="viz" aria-pressed="false">viz</button>
     </div>
 
-    <p class="powered">Blog powered using <a href="https://github.com/ankitvad/caffeinepost">CaffeinePost</a></p>
+    <div class="year" data-year="2015">
+      <h3>2015</h3>
+      <time datetime="2015-08-06" data-tags="python matplotlib viz">06/08/2015</time>
+      <a class="post" href="/blog/visualizingwhatsappchathistory.html" data-tags="python matplotlib viz">
+        <b>Visualizing WhatsApp Chat History</b>
+<small>Two small Python scripts to split chat logs into dates and messages, then plot who talks more, and about what.</small><span class="tags">python, matplotlib, viz</span>      </a>
+      <time datetime="2015-01-31" data-tags="bash linux tools">31/01/2015</time>
+      <a class="post" href="/blog/gotoacdreplacementtoolforlinux.html" data-tags="bash linux tools">
+        <b>GOTO, a cd replacement tool for Linux</b>
+<small>Linux shell &#39;cd&#39; replacement tool. cd on steroids, with a fuzzy file finder and a directory bookmark saver, written entirely in BASH.</small><span class="tags">bash, linux, tools</span>      </a>
+      <time datetime="2015-01-20" data-tags="git games">20/01/2015</time>
+      <a class="post" href="/blog/completingthegitgame.html" data-tags="git games">
+        <b>Completing The GitGame</b>
+<small>A walkthrough of the GitHub &#34;git game&#34;, a puzzle that teaches log, blame, diff, branches and tags one clue at a time. Spoilers.</small><span class="tags">git, games</span>      </a>
+      <time datetime="2015-01-15" data-tags="bash python scraping">15/01/2015</time>
+      <a class="post" href="/blog/downloadingphdcomicswebcomics.html" data-tags="bash python scraping">
+        <b>Downloading PHDComics WebComics</b>
+<small>A simple BASH+Python script to sequentially download PHDComics comic strips, after the usual tools got a 403.</small><span class="tags">bash, python, scraping</span>      </a>
+    </div>
+
+    <p class="feed"><a href="/blog/feed.xml">RSS feed</a></p>
   </section>
 </div>
 
 <footer class="site-footer">
-  <p>Hosted on <a href="https://pages.github.com/">GitHub Pages</a> &nbsp;|&nbsp; &ndash;Ankit.Vadehra | "The Code is free, but it's Priceless."</p>
+  <svg class="sig" viewBox="0 0 64 20" aria-hidden="true">
+    <path class="w" d="M 4 10 C 11 3, 18 3, 25 10 C 32 17, 39 17, 46 10"/>
+    <path class="s" d="M 4 10 L 54 10"/>
+    <path class="h" d="M 52.5 7.8 L 58 10 L 52.5 12.2 Z"/>
+  </svg>
+  <p>Ankit Vadehra. Hosted on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+  <p class="quote">&ldquo;The code is free, but it’s priceless.&rdquo;</p>
 </footer>
-
 <script src="/dust.js"></script>
 <script>
-/* hovering a post sends a surge through the waves, same as a section change on home */
-document.querySelectorAll(".post").forEach(function (a) {
-  a.addEventListener("pointerenter", function () { window.dustPulse && window.dustPulse(); });
-});
+(function () {
+  "use strict";
+  document.querySelectorAll(".post").forEach(function (a) {
+    a.addEventListener("pointerenter", function () {
+      if (window.dust) window.dust.form(a.querySelector("b").textContent.trim().charAt(0));
+    });
+    a.addEventListener("pointerleave", function () { window.dust && window.dust.release(); });
+  });
+
+  /* tag filter: hides posts (and their dates and empty years) that lack the tag */
+  var buttons = document.querySelectorAll(".tags-bar button");
+  function apply(tag) {
+    document.querySelectorAll("[data-tags]").forEach(function (el) {
+      var has = !tag || (" " + el.dataset.tags + " ").indexOf(" " + tag + " ") !== -1;
+      el.classList.toggle("hidden", !has);
+    });
+    document.querySelectorAll(".year").forEach(function (y) {
+      y.classList.toggle("hidden", !y.querySelector(".post:not(.hidden)"));
+    });
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tag === tag)); });
+    history.replaceState(null, "", tag ? "#" + tag : location.pathname);
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.tag); }); });
+  var initial = location.hash.slice(1);
+  if (initial && document.querySelector('.tags-bar button[data-tag="' + initial + '"]')) apply(initial);
+})();
 </script>
 </body>
 </html>

@@ -135,7 +135,7 @@ h1, h2 {
 
 <body data-section="home">
 
-<canvas id="dust" aria-hidden="true" data-count="70" data-edges="1"></canvas>
+<canvas id="dust" aria-hidden="true" data-count="700" data-shapes="1" data-idle="AV"></canvas>
 
 <div id="card" class="card">
   <div id="track">
@@ -239,6 +239,7 @@ h1, h2 {
   "use strict";
 
   var GRID = { home: [0, 0], about: [1, 0], networks: [0, 1], contact: [1, 1], panda: [0, 2] };
+  var SHAPE = { home: "AV", about: "A", networks: "N", contact: "C", panda: "panda" };   /* what the sand forms */
   var track = document.getElementById("track");
   var card = document.getElementById("card");
   var current = "home";
@@ -247,10 +248,14 @@ h1, h2 {
   function fit(name) {
     var panel = document.getElementById("p-" + name);
     var inner = panel.querySelector(".inner");
-    var mini = panel.querySelector(".mini");
     var pad = parseFloat(getComputedStyle(panel).paddingBottom);
-    var h = inner.offsetHeight + (mini ? mini.offsetHeight : 0) + pad;
-    card.style.height = Math.max(200, Math.round(h)) + "px";   /* max-height caps it; the panel scrolls */
+    var pr = panel.getBoundingClientRect(), ir = inner.getBoundingClientRect();
+    var h = Math.ceil((ir.bottom - pr.top) + panel.scrollTop + pad) + 1;   /* top edge to content bottom, plus padding */
+    var cap = window.innerHeight * 0.84;                          /* matches #card max-height */
+    card.style.height = Math.max(200, h) + "px";
+    /* only a panel that really doesn't fit gets to scroll; the rest are fixed */
+    document.querySelectorAll(".panel").forEach(function (pn) { pn.style.overflowY = "hidden"; });
+    panel.style.overflowY = h > cap ? "auto" : "hidden";
   }
 
   function goTo(name) {
@@ -259,7 +264,7 @@ h1, h2 {
     track.style.transform = "translate3d(" + (-c[0] * 50) + "%, " + (-c[1] * (100 / 3)) + "%, 0)";
     document.body.dataset.section = name;
     fit(name);
-    if (current !== name && window.dustPulse) window.dustPulse();
+    if (current !== name && window.dust) window.dust.form(SHAPE[name]);
     current = name;
   }
 
