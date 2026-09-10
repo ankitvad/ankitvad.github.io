@@ -1,95 +1,301 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<meta name="description" content="Exactly Which Way is Forward?!..">
-<meta name="keywords" content="keywords">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ankit Vadehra. Thoughts and Musings.">
 <title>Ankit Vadehra</title>
-<!--<link rel="shortcut icon" href="favicon.ico"> -->
-<link rel="shortcut icon" href="/favicon1.ico" type="image/x-icon">
-<link rel="icon" href="/favicon1.ico" type="image/x-icon">
+<link rel="icon" href="/favicon1.ico">
+<link rel="stylesheet" href="/tokens.css">
+<!-- The Panda made me do it. Do your part, Save the World! -->
+<!-- A sine wave has a peak and a trough: an A and a V. The arrow knows which way is forward. -->
 
-<!-- The Panda made me do it. Do your part, Save the World.!-->
+<style>
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4.5rem;   /* room for the footer */
+}
 
-<link rel="stylesheet" type="text/css" href="style.css" media="all">
+/* ---------- the white window: sized by its content ---------- */
+#card {
+  width: min(var(--card-home), 92vw);
+  height: 480px;                       /* JS replaces this with the active panel's height */
+  max-height: 84svh;
+  overflow: hidden;
+  transition: height 0.85s var(--spring);
+}
+
+/* ---------- 2D panel grid ---------- */
+#track {
+  width: 200%;
+  height: 300%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.85s var(--spring);
+  will-change: transform;
+}
+.panel {
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--card-pad) var(--card-pad);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1rem, 2.4vmin, 1.2rem);
+  line-height: 1.5;
+}
+.panel .inner { flex: 0 0 auto; }
+#p-home     { grid-area: 1 / 1; }
+#p-about    { grid-area: 1 / 2; }
+#p-networks { grid-area: 2 / 1; }
+#p-contact  { grid-area: 2 / 2; }
+#p-panda    { grid-area: 3 / 1; }
+
+/* the mini-nav stays put while a long panel scrolls */
+.panel .mini {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--card-pad) 0 0.6em;
+  margin-bottom: 0.4em;
+  background: var(--paper) url("bg.png") repeat;
+}
+
+/* ---------- type ---------- */
+h1, h2 {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 9vmin, 4rem);
+  line-height: 0.95;
+  margin: 0.35em 0 0.3em;
+}
+.panel p { margin-bottom: 0.9em; }
+.panel a:not(.nav):not(.mini a) { color: var(--accent); }
+.panel a:not(.nav):hover { text-decoration: underline; }
+
+/* ---------- name + AV underline ---------- */
+.name {
+  display: inline-block;
+  margin: 0.35em 0 0.2em;
+}
+.name h1 { margin: 0; }
+#av {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.12em;
+  overflow: visible;
+}
+#av .wave  { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+#av .shaft { fill: none; stroke: var(--ink);    stroke-width: 1.4; stroke-linecap: round; }
+#av .head  { fill: var(--ink); }
+
+/* draws once per session, then holds still */
+#av.draw .wave  { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.3s ease-out 0.25s forwards; }
+#av.draw .shaft { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 0.9s ease-out 1.25s forwards; }
+#av.draw .head  { opacity: 0; animation: appear 0.25s ease-out 2.1s forwards; }
+@keyframes draw   { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+
+.tagline { margin-top: 0.6em; opacity: 0.7; font-style: italic; }
+
+/* ---------- lists (Networks, Contact) ---------- */
+.panel ul { list-style: none; margin-top: 0.3em; }
+.panel ul a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  padding: 0.14em 0;
+  color: var(--ink) !important;
+  transition: transform 0.15s, color 0.15s;
+}
+.panel ul a:hover, .panel ul a:focus-visible { transform: translateX(0.3em); color: var(--accent) !important; text-decoration: none !important; }
+.panel ul span { font-family: var(--display); font-size: 0.65em; opacity: 0; transition: opacity 0.2s; }
+.panel ul a:hover span, .panel ul a:focus-visible span { opacity: 0.65; }
+@media (hover: none) { .panel ul span { opacity: 0.5; } }
+
+/* ---------- panda ---------- */
+#p-panda .inner { text-align: center; font-family: var(--display); padding-top: var(--card-pad); }
+#p-panda a { color: var(--ink) !important; }
+#p-panda img { max-width: min(100%, 400px); height: auto; margin: 0.8rem auto; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  #track, #card, body { transition: none; }
+  #av.draw .wave, #av.draw .shaft { animation: none; stroke-dashoffset: 0; }
+  #av.draw .head { animation: none; opacity: 1; }
+}
+</style>
 </head>
-<body style="background-color: rgb(19, 194, 226);">  
-<div id="container">
-	<div id="contentContainer">
-    	<div id="content">
-        	<ul id="pages">
-            	<li id="home" class="page">
-                    <h1><a href="#monkey" class="nav monkey" title="The Panda Made Me Do It..:(^.^)">Ankit Vadehra</a></h1>
-                    <a href="#about" class="nav about">About</a>
-                    <a href="#networks" class="nav networks">Networks</a>
-                    <a href="#contact" class="nav contact">Contact</a>
-                </li>
-            	<li id="networks" class="page">
-                    <a href="#home" class="nav home">Home</a>
-                    <a href="#about" class="nav about">About</a>
-                    <a href="#contact" class="nav contact">Contact</a>
-                    <h2>Networks</h2>
-                    <ul>
-                        <li id="linkedin"><a href="http://www.linkedin.com/in/ankitvad" target="_top">LinkedIn</a></li>
-                        <li id="github"><a href="http://github.com/ankitvad" target="_top">GitHub</a></li>
-                        <li id="blog"><a href="/blog/blog.html" target="_top">Blog</a></li>
-                    	<li id="facebook"><a href="https://www.facebook.com/ankit.vadehra" target="_top">Facebook</a></li>
-                    	<li id="twitter"><a href="http://www.twitter.com/ankitvad" target="_top">Twitter</a></li>
 
-                    </ul>
-                </li>
-            	<li id="about" class="page">
-                    <a href="#home" class="nav home">Home</a>
-                    <a href="#networks" class="nav networks">Networks</a>
-                    <a href="#contact" class="nav contact">Contact</a>
-                    <h2>About</h2>
-                    <p>Heya! I'm Ankit Vadehra, a Graduate <a href="https://cs.uwaterloo.ca/">CS</a> student @<a href="https://uwaterloo.ca/">UWaterloo</a>.<br><br>Previously, I was a Research Intern @ <a href="http://dev3.noahlab.com.hk/">Huawei</a> &amp; <a href="https://www.borealisai.com/">BorealisAI</a>. A Data Science Engineer @<a href="http://www.kayako.com/">Kayako</a> and an Undergrad CS student at <a href="https://vit.ac.in/">VIT University, Vellore</a>.<br><br>I do Deep Learning with a focus on Natural Language Processing.<br><br>I like <a href="/blog/projects.html">Code</a>, Music &amp; Comedy TV.</p>
-                                        
-                </li>
-            	<li id="contact" class="page">
-                    <a href="#home" class="nav home">Home</a>
-                    <a href="#about" class="nav about">About</a>
-                    <a href="#networks" class="nav networks">Networks</a>
-                    <h2>Contact</h2>
-                    <b><p style="font-size:22px"><i><font color="#9445BD">Want to get in touch? Drop me a Line.</p></font></i></b>
-                    <ul>
-                    	<li id="g_email"><a href="#"><span style="font-size: 24px;">ankitvad@gmail.com</span> Email</a></li>
-                    	<li id="email"><a href="#"><span style="font-size: 24px;">avadehra@uwaterloo.ca</span> Email(UWaterloo)</a></li>
-                    	<li id="skype"><a href="#"><span>ankit.vadehra</span> Skype</a></li>
-                    	<li id="resume"><a href="https://drive.google.com/file/d/0B2JF3-xa2BUMT3Fic0M4SjRFbzQ/view?usp=sharing&resourcekey=0-9AzW_2olUntBhtOiFEU7jw" target="_blank"><span>(Click)</span> Resume</a></li>
-                    </ul>
-                </li>
-            	<li id="monkey" class="page">
-                	<a style="background-color: rgb(255, 255, 255);" href="#home" class="nav home">
-                   <b><p> The Panda Made Me Do It.</p></b><br>
-                    <center><img height=216 width=432 src="wwf_logo_evolution.jpg" alt="The Panda Made Me Do It"><br></center>
-                    <!--<center><img src="wwf-panda-logo.jpg"><br><br></center>-->
-                    <b><p><center>Do Your Part:<br>wwf.panda.org</p></b></center></center>
-                    </a>
-                    
-                </li>
-            </ul>
+<body data-section="home">
+
+<canvas id="dust" aria-hidden="true" data-count="70" data-edges="1"></canvas>
+
+<div id="card" class="card">
+  <div id="track">
+
+    <section class="panel" id="p-home" aria-label="Home">
+      <div class="mini">
+        <a href="#about" class="nav">About</a>
+        <a href="#networks" class="nav">Networks</a>
+        <a href="#contact" class="nav">Contact</a>
+      </div>
+      <div class="inner">
+        <div class="name">
+          <h1><a href="#panda" class="nav" title="The Panda Made Me Do It..:(^.^)">Ankit Vadehra</a></h1>
+          <!-- AV: peak under Ankit = A, trough under Vadehra = V, the arrow knows which way is forward -->
+          <svg id="av" viewBox="0 0 300 30" role="img"
+               aria-label="A single sine wave forming the initials A V, with an arrow pointing forward">
+            <path class="wave"  d="M 4 15 C 50 -8, 96 -8, 142 15 C 188 38, 234 38, 280 15"/>
+            <path class="shaft" d="M 4 15 L 288 15"/>
+            <path class="head"  d="M 286 10.5 L 298 15 L 286 19.5 Z"/>
+          </svg>
         </div>
-        <div id="footer">
-        <center>
-        <br>
-        <p>Proudly Hosted, and Handled using:</p> 
-        <p><a href="http://pages.github.com/"><img src="http://pages.github.com/images/logo.svg">
-        </a></p>
-        <p>-Ankit.Vadehra | "The Code is free, but it's Priceless."</p>
-        </center>	
-        <!-- #footer end -->
-        </div>
-    <!-- #content end -->
-    </div>
+        <p class="tagline">Exactly Which Way is Forward?!..</p>
+      </div>
+    </section>
+
+    <section class="panel" id="p-about" aria-label="About">
+      <div class="mini">
+        <a href="#home" class="nav">Home</a>
+        <a href="#networks" class="nav">Networks</a>
+        <a href="#contact" class="nav">Contact</a>
+      </div>
+      <div class="inner">
+        <h2>About</h2>
+        <p>Heya! I&rsquo;m Ankit Vadehra, a Graduate <a href="https://cs.uwaterloo.ca/">CS</a> student @<a href="https://uwaterloo.ca/">UWaterloo</a>.</p>
+<p>Previously, I was a Research Intern @ <a href="http://dev3.noahlab.com.hk/">Huawei</a> &amp; <a href="https://www.borealisai.com/">BorealisAI</a>. A Data Science Engineer @<a href="https://kayako.com/">Kayako</a> and an Undergrad CS student at <a href="https://vit.ac.in/">VIT University, Vellore</a>.</p>
+<p>I do Deep Learning with a focus on Natural Language Processing.</p>
+<p>I like <a href="/blog/projects.html">Code</a>, Music &amp; Comedy TV.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="p-networks" aria-label="Networks">
+      <div class="mini">
+        <a href="#home" class="nav">Home</a>
+        <a href="#about" class="nav">About</a>
+        <a href="#contact" class="nav">Contact</a>
+      </div>
+      <div class="inner">
+        <h2>Networks</h2>
+        <ul>
+<li><a href="https://www.linkedin.com/in/ankitvad">LinkedIn</a></li>
+<li><a href="https://github.com/ankitvad">GitHub</a></li>
+<li><a href="https://scholar.google.com/citations?user=CTsp_E4AAAAJ">Google Scholar</a></li>
+<li><a href="/blog/blog.html">Blog</a></li>
+<li><a href="https://www.twitter.com/ankitvad">Twitter</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="p-contact" aria-label="Contact">
+      <div class="mini">
+        <a href="#home" class="nav">Home</a>
+        <a href="#about" class="nav">About</a>
+        <a href="#networks" class="nav">Networks</a>
+      </div>
+      <div class="inner">
+        <h2>Contact</h2>
+        <p>Want to get in touch? Drop me a line.</p>
+        <ul>
+<li><a href="mailto:ankitvad@gmail.com">ankitvad@gmail.com <span>Email</span></a></li>
+<li><a href="mailto:avadehra@uwaterloo.ca">avadehra@uwaterloo.ca <span>Email, UW</span></a></li>
+<li><a href="https://drive.google.com/file/d/0B2JF3-xa2BUMT3Fic0M4SjRFbzQ/view?usp=sharing&amp;resourcekey=0-9AzW_2olUntBhtOiFEU7jw" target="_blank" rel="noopener">Resume <span>PDF on Drive</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="p-panda" aria-label="The Panda Made Me Do It">
+      <div class="inner">
+        <a href="#home" class="nav">
+          <p><strong>The Panda Made Me Do It.</strong></p>
+<p>Do Your Part: <strong>wwf.panda.org</strong></p>
+          <img src="wwf_logo_evolution.jpg" alt="Evolution of the WWF panda logo" width="432" height="216">
+        </a>
+      </div>
+    </section>
+
+  </div>
 </div>
-<!-- #container end --> 
 
-<script type="text/javascript" src="jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="jquery.color.js"></script>
-<script type="text/javascript" src="jquery.scrollto-min.js"></script>
-<script type="text/javascript" src="custom.js"></script>
+<footer class="site-footer">
+  <svg class="sig" viewBox="0 0 64 20" aria-hidden="true">
+    <path class="w" d="M 4 10 C 11 3, 18 3, 25 10 C 32 17, 39 17, 46 10"/>
+    <path class="s" d="M 4 10 L 54 10"/>
+    <path class="h" d="M 52.5 7.8 L 58 10 L 52.5 12.2 Z"/>
+  </svg>
+  <p>Ankit Vadehra. Hosted on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+  <p class="quote">&ldquo;The code is free, but it’s priceless.&rdquo;</p>
+</footer>
+<script src="/dust.js"></script>
+<script>
+(function () {
+  "use strict";
 
+  var GRID = { home: [0, 0], about: [1, 0], networks: [0, 1], contact: [1, 1], panda: [0, 2] };
+  var track = document.getElementById("track");
+  var card = document.getElementById("card");
+  var current = "home";
 
+  /* ---------- the card takes the height of what's in the active panel ---------- */
+  function fit(name) {
+    var panel = document.getElementById("p-" + name);
+    var inner = panel.querySelector(".inner");
+    var mini = panel.querySelector(".mini");
+    var pad = parseFloat(getComputedStyle(panel).paddingBottom);
+    var h = inner.offsetHeight + (mini ? mini.offsetHeight : 0) + pad;
+    card.style.height = Math.max(200, Math.round(h)) + "px";   /* max-height caps it; the panel scrolls */
+  }
+
+  function goTo(name) {
+    if (!GRID[name]) name = "home";
+    var c = GRID[name];
+    track.style.transform = "translate3d(" + (-c[0] * 50) + "%, " + (-c[1] * (100 / 3)) + "%, 0)";
+    document.body.dataset.section = name;
+    fit(name);
+    if (current !== name && window.dustPulse) window.dustPulse();
+    current = name;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a.nav");
+    if (!a) return;
+    var hash = a.getAttribute("href");
+    if (hash && hash.charAt(0) === "#") {
+      ev.preventDefault();
+      history.replaceState(null, "", hash);
+      goTo(hash.slice(1));
+    }
+  });
+  window.addEventListener("hashchange", function () { goTo(location.hash.slice(1) || "home"); });
+
+  var STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  document.addEventListener("keydown", function (ev) {
+    var d = STEP[ev.key];
+    if (!d) return;
+    var c = GRID[current], nc = c[0] + d[0], nr = c[1] + d[1];
+    for (var k in GRID) {
+      if (GRID[k][0] === nc && GRID[k][1] === nr) { history.replaceState(null, "", "#" + k); goTo(k); return; }
+    }
+  });
+
+  window.addEventListener("resize", function () { fit(current); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(current); });
+
+  /* ---------- the monogram draws itself once per visit ---------- */
+  var av = document.getElementById("av");
+  try {
+    if (!sessionStorage.getItem("av-drawn")) { av.classList.add("draw"); sessionStorage.setItem("av-drawn", "1"); }
+  } catch (e) { av.classList.add("draw"); }
+
+  goTo(location.hash.slice(1) || "home");
+})();
+</script>
 </body>
 </html>

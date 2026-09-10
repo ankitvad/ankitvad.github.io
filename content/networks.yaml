@@ -1,0 +1,11 @@
+# One entry per line on the Networks panel. Order matters.
+- label: LinkedIn
+  url: https://www.linkedin.com/in/ankitvad
+- label: GitHub
+  url: https://github.com/ankitvad
+- label: Google Scholar
+  url: https://scholar.google.com/citations?user=CTsp_E4AAAAJ
+- label: Blog
+  url: /blog/blog.html
+- label: Twitter
+  url: https://www.twitter.com/ankitvad

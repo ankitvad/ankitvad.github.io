@@ -1,0 +1,12 @@
+intro: Want to get in touch? Drop me a line.
+items:
+  - label: ankitvad@gmail.com
+    url: mailto:ankitvad@gmail.com
+    hint: Email
+  - label: avadehra@uwaterloo.ca
+    url: mailto:avadehra@uwaterloo.ca
+    hint: Email, UW
+  - label: Resume
+    url: https://drive.google.com/file/d/0B2JF3-xa2BUMT3Fic0M4SjRFbzQ/view?usp=sharing&resourcekey=0-9AzW_2olUntBhtOiFEU7jw
+    hint: PDF on Drive
+    external: true

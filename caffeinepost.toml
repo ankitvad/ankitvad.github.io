@@ -1,0 +1,17 @@
+# CaffeinePost v2 reads this. Nothing else uses it yet.
+# Paths are relative to this file.
+[site]
+name    = "Ankit Vadehra"
+url     = "https://ankitvad.github.io"
+root    = "."
+
+[paths]
+content   = "content"
+posts     = "posts"
+drafts    = "drafts"
+templates = "templates"
+static    = "static"
+blog_out  = "blog"
+
+[build]
+date_format = "%d/%m/%Y"   # how dates print: 06/08/2015

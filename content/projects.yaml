@@ -1,0 +1,56 @@
+# Projects page. One entry per project, newest first.
+# Fields: name (required), blurb, tags (list), url (repo or demo), post (blog post URL), year
+# Leave url out if there is no public link. Fill in the ones marked TODO from the old projects.html.
+
+intro: Things I have built, mostly small tools that scratched an itch.
+
+items:
+  - name: CaffeinePost
+    blurb: A static blog generator in BASH and Python. Runs this blog.
+    tags: [bash, python, tooling]
+    url: https://github.com/ankitvad/caffeinepost
+    year: 2015
+
+  - name: Visualize WhatsApp Chat History
+    blurb: Split exported chat logs into dates and messages, then plot who talks more and about what.
+    tags: [python, matplotlib, viz]
+    url: https://github.com/ankitvad/VisualizeWhatsAppChatHistory
+    post: /blog/visualizingwhatsappchathistory.html
+    year: 2015
+
+  - name: GOTO
+    blurb: Linux shell cd replacement. cd on steroids, with a fuzzy finder and directory bookmarks.
+    tags: [bash, linux, tooling]
+    url: TODO  # repo link from the old page
+    post: /blog/gotoacdreplacementtoolforlinux.html
+    year: 2015
+
+  - name: Twitter Sentiment Analyzer
+    blurb: Pulls tweets through the v1.1 Search API, classifies them positive or negative, and visualizes the result. Usable as a product or market-research probe.
+    tags: [python, nlp, viz]
+    url: TODO
+    year: 2014
+
+  - name: PageRank on wt2g
+    blurb: Computing PageRank over the wt2g TREC 1997 web crawl with a Markov-chain random-walk model.
+    tags: [python, algorithms]
+    url: TODO
+    year: 2014
+
+  - name: An esoteric language
+    blurb: A small BrainF**k variant. Parses an array of tokens like a Turing strip.
+    tags: [c, languages]
+    url: TODO
+    year: 2013
+
+  - name: LAN chat client
+    blurb: A network chat client using socket programming in Python.
+    tags: [python, networking]
+    url: TODO
+    year: 2013
+
+  - name: Peter Answers
+    blurb: An implementation of the virtual tarot game.
+    tags: [javascript, fun]
+    url: TODO
+    year: 2013

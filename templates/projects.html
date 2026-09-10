@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projects by {{ site.name }}.">
+<title>Projects | {{ site.name }}</title>
+<link rel="icon" href="/favicon1.ico">
+<link rel="stylesheet" href="/tokens.css">
+
+<style>
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4.5rem;
+}
+
+/* same window as the blog index: the card scrolls, the page doesn't */
+#card {
+  width: min(var(--card-index), 92vw);
+  height: min(780px, 84svh);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.panel {
+  flex: 1;
+  padding: 0 var(--card-pad) var(--card-pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1rem, 2.4vmin, 1.15rem);
+  line-height: 1.5;
+}
+.panel .mini {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--card-pad) 0 0.6em;
+  background: var(--paper) url("/bg.png") repeat;
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 9vmin, 4rem);
+  line-height: 0.95;
+  margin: 0.35em 0 0.15em;
+  color: var(--accent);
+}
+.intro { opacity: 0.65; font-style: italic; margin-bottom: 1.6em; }
+
+/* ---- the list ---- */
+.projects { list-style: none; }
+.project {
+  display: grid;
+  grid-template-columns: 3.2em 1fr;
+  gap: 0.2em 1.2em;
+  padding: 0.55em 0 0.75em;
+  border-top: 1px solid var(--rule);
+}
+.project:last-child { border-bottom: 1px solid var(--rule); }
+.project .year {
+  font-family: var(--display);
+  font-size: 0.78em;
+  color: var(--nav);
+  padding-top: 0.35em;
+}
+.project h3 {
+  font-family: var(--display);
+  font-weight: normal;
+  font-size: 1.15em;
+  line-height: 1.15;
+}
+.project h3 a { transition: transform 0.15s, color 0.15s; display: inline-block; }
+.project h3 a:hover, .project h3 a:focus-visible { color: var(--accent); transform: translateX(0.3em); }
+.project h3 span { color: var(--ink); }
+.project p { margin-top: 0.15em; opacity: 0.8; font-size: 0.95em; }
+.project .links {
+  margin-top: 0.35em;
+  font-family: var(--display);
+  font-size: 0.72em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9em;
+}
+.project .links a { color: var(--nav); }
+.project .links a:hover { color: var(--accent); }
+.project .tags { color: var(--nav); }
+
+@media (max-width: 480px) {
+  .project { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body data-section="projects">
+
+<canvas id="dust" aria-hidden="true" data-count="55" data-edges="1"></canvas>
+
+<div id="card" class="card">
+  <section class="panel" aria-label="Projects">
+    <div class="mini">
+      <a href="/">Home</a>
+      <a href="/blog/blog.html">Blog</a>
+      <a href="/#about">About</a>
+    </div>
+
+    <h2>Projects</h2>
+    <p class="intro">{{ projects.intro }}</p>
+
+    <ul class="projects">
+      {% for p in projects['items'] %}
+      <li class="project">
+        <span class="year">{{ p.year if p.year else '' }}</span>
+        <div>
+          <h3>{% if p.url and p.url != 'TODO' %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}</h3>
+          {% if p.blurb %}<p>{{ p.blurb }}</p>{% endif %}
+          <div class="links">
+            {% if p.url and p.url != 'TODO' %}<a href="{{ p.url }}">Code</a>{% endif %}
+            {% if p.post %}<a href="{{ p.post }}">Blog post</a>{% endif %}
+            {% if p.tags %}<span class="tags">{{ p.tags | join(', ') }}</span>{% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+{% include "_footer.html" %}
+
+<script src="/dust.js"></script>
+</body>
+</html>

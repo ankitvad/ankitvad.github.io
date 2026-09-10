@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ site.name }}. {{ site.tagline }}">
+<title>{{ site.name }}</title>
+<link rel="icon" href="/favicon1.ico">
+<link rel="stylesheet" href="/tokens.css">
+<!-- The Panda made me do it. Do your part, Save the World! -->
+<!-- A sine wave has a peak and a trough: an A and a V. The arrow knows which way is forward. -->
+
+<style>
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4.5rem;   /* room for the footer */
+}
+
+/* ---------- the white window: sized by its content ---------- */
+#card {
+  width: min(var(--card-home), 92vw);
+  height: 480px;                       /* JS replaces this with the active panel's height */
+  max-height: 84svh;
+  overflow: hidden;
+  transition: height 0.85s var(--spring);
+}
+
+/* ---------- 2D panel grid ---------- */
+#track {
+  width: 200%;
+  height: 300%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.85s var(--spring);
+  will-change: transform;
+}
+.panel {
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--card-pad) var(--card-pad);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1rem, 2.4vmin, 1.2rem);
+  line-height: 1.5;
+}
+.panel .inner { flex: 0 0 auto; }
+#p-home     { grid-area: 1 / 1; }
+#p-about    { grid-area: 1 / 2; }
+#p-networks { grid-area: 2 / 1; }
+#p-contact  { grid-area: 2 / 2; }
+#p-panda    { grid-area: 3 / 1; }
+
+/* the mini-nav stays put while a long panel scrolls */
+.panel .mini {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--card-pad) 0 0.6em;
+  margin-bottom: 0.4em;
+  background: var(--paper) url("bg.png") repeat;
+}
+
+/* ---------- type ---------- */
+h1, h2 {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 9vmin, 4rem);
+  line-height: 0.95;
+  margin: 0.35em 0 0.3em;
+}
+.panel p { margin-bottom: 0.9em; }
+.panel a:not(.nav):not(.mini a) { color: var(--accent); }
+.panel a:not(.nav):hover { text-decoration: underline; }
+
+/* ---------- name + AV underline ---------- */
+.name {
+  display: inline-block;
+  margin: 0.35em 0 0.2em;
+}
+.name h1 { margin: 0; }
+#av {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.12em;
+  overflow: visible;
+}
+#av .wave  { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+#av .shaft { fill: none; stroke: var(--ink);    stroke-width: 1.4; stroke-linecap: round; }
+#av .head  { fill: var(--ink); }
+
+/* draws once per session, then holds still */
+#av.draw .wave  { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.3s ease-out 0.25s forwards; }
+#av.draw .shaft { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 0.9s ease-out 1.25s forwards; }
+#av.draw .head  { opacity: 0; animation: appear 0.25s ease-out 2.1s forwards; }
+@keyframes draw   { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+
+.tagline { margin-top: 0.6em; opacity: 0.7; font-style: italic; }
+
+/* ---------- lists (Networks, Contact) ---------- */
+.panel ul { list-style: none; margin-top: 0.3em; }
+.panel ul a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  padding: 0.14em 0;
+  color: var(--ink) !important;
+  transition: transform 0.15s, color 0.15s;
+}
+.panel ul a:hover, .panel ul a:focus-visible { transform: translateX(0.3em); color: var(--accent) !important; text-decoration: none !important; }
+.panel ul span { font-family: var(--display); font-size: 0.65em; opacity: 0; transition: opacity 0.2s; }
+.panel ul a:hover span, .panel ul a:focus-visible span { opacity: 0.65; }
+@media (hover: none) { .panel ul span { opacity: 0.5; } }
+
+/* ---------- panda ---------- */
+#p-panda .inner { text-align: center; font-family: var(--display); padding-top: var(--card-pad); }
+#p-panda a { color: var(--ink) !important; }
+#p-panda img { max-width: min(100%, 400px); height: auto; margin: 0.8rem auto; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  #track, #card, body { transition: none; }
+  #av.draw .wave, #av.draw .shaft { animation: none; stroke-dashoffset: 0; }
+  #av.draw .head { animation: none; opacity: 1; }
+}
+</style>
+</head>
+
+<body data-section="home">
+
+<canvas id="dust" aria-hidden="true" data-count="70" data-edges="1"></canvas>
+
+<div id="card" class="card">
+  <div id="track">
+
+    <section class="panel" id="p-home" aria-label="Home">
+      <div class="mini">
+        <a href="#about" class="nav">About</a>
+        <a href="#networks" class="nav">Networks</a>
+        <a href="#contact" class="nav">Contact</a>
+      </div>
+      <div class="inner">
+        <div class="name">
+          <h1><a href="#panda" class="nav" title="{{ home.panda_title }}">{{ site.name }}</a></h1>
+          <!-- AV: peak under Ankit = A, trough under Vadehra = V, the arrow knows which way is forward -->
+          <svg id="av" viewBox="0 0 300 30" role="img"
+               aria-label="A single sine wave forming the initials A V, with an arrow pointing forward">
+            <path class="wave"  d="M 4 15 C 50 -8, 96 -8, 142 15 C 188 38, 234 38, 280 15"/>
+            <path class="shaft" d="M 4 15 L 288 15"/>
+            <path class="head"  d="M 286 10.5 L 298 15 L 286 19.5 Z"/>
+          </svg>
+        </div>
+        <p class="tagline">{{ home.body }}</p>
+      </div>
+    </section>
+
+    <section class="panel" id="p-about" aria-label="About">
+      <div class="mini">
+        <a href="#home" class="nav">Home</a>
+        <a href="#networks" class="nav">Networks</a>
+        <a href="#contact" class="nav">Contact</a>
+      </div>
+      <div class="inner">
+        <h2>About</h2>
+        {{ about.html }}
+      </div>
+    </section>
+
+    <section class="panel" id="p-networks" aria-label="Networks">
+      <div class="mini">
+        <a href="#home" class="nav">Home</a>
+        <a href="#about" class="nav">About</a>
+        <a href="#contact" class="nav">Contact</a>
+      </div>
+      <div class="inner">
+        <h2>Networks</h2>
+        <ul>
+          {% for n in networks %}<li><a href="{{ n.url }}">{{ n.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="p-contact" aria-label="Contact">
+      <div class="mini">
+        <a href="#home" class="nav">Home</a>
+        <a href="#about" class="nav">About</a>
+        <a href="#networks" class="nav">Networks</a>
+      </div>
+      <div class="inner">
+        <h2>Contact</h2>
+        <p>{{ contact.intro }}</p>
+        <ul>
+          {% for c in contact['items'] %}<li><a href="{{ c.url }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}>{{ c.label }} <span>{{ c.hint }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="p-panda" aria-label="The Panda Made Me Do It">
+      <div class="inner">
+        <a href="#home" class="nav">
+          {{ panda.html }}
+          <img src="{{ panda.image }}" alt="{{ panda.image_alt }}" width="432" height="216">
+        </a>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+{% include "_footer.html" %}
+
+<script src="/dust.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var GRID = { home: [0, 0], about: [1, 0], networks: [0, 1], contact: [1, 1], panda: [0, 2] };
+  var track = document.getElementById("track");
+  var card = document.getElementById("card");
+  var current = "home";
+
+  /* ---------- the card takes the height of what's in the active panel ---------- */
+  function fit(name) {
+    var panel = document.getElementById("p-" + name);
+    var inner = panel.querySelector(".inner");
+    var mini = panel.querySelector(".mini");
+    var pad = parseFloat(getComputedStyle(panel).paddingBottom);
+    var h = inner.offsetHeight + (mini ? mini.offsetHeight : 0) + pad;
+    card.style.height = Math.max(200, Math.round(h)) + "px";   /* max-height caps it; the panel scrolls */
+  }
+
+  function goTo(name) {
+    if (!GRID[name]) name = "home";
+    var c = GRID[name];
+    track.style.transform = "translate3d(" + (-c[0] * 50) + "%, " + (-c[1] * (100 / 3)) + "%, 0)";
+    document.body.dataset.section = name;
+    fit(name);
+    if (current !== name && window.dustPulse) window.dustPulse();
+    current = name;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a.nav");
+    if (!a) return;
+    var hash = a.getAttribute("href");
+    if (hash && hash.charAt(0) === "#") {
+      ev.preventDefault();
+      history.replaceState(null, "", hash);
+      goTo(hash.slice(1));
+    }
+  });
+  window.addEventListener("hashchange", function () { goTo(location.hash.slice(1) || "home"); });
+
+  var STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  document.addEventListener("keydown", function (ev) {
+    var d = STEP[ev.key];
+    if (!d) return;
+    var c = GRID[current], nc = c[0] + d[0], nr = c[1] + d[1];
+    for (var k in GRID) {
+      if (GRID[k][0] === nc && GRID[k][1] === nr) { history.replaceState(null, "", "#" + k); goTo(k); return; }
+    }
+  });
+
+  window.addEventListener("resize", function () { fit(current); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(current); });
+
+  /* ---------- the monogram draws itself once per visit ---------- */
+  var av = document.getElementById("av");
+  try {
+    if (!sessionStorage.getItem("av-drawn")) { av.classList.add("draw"); sessionStorage.setItem("av-drawn", "1"); }
+  } catch (e) { av.classList.add("draw"); }
+
+  goTo(location.hash.slice(1) || "home");
+})();
+</script>
+</body>
+</html>

@@ -1,467 +1,192 @@
-<html>
-  <head>
-    <meta charset=utf-8>
-    <title>Projects |-Ankit Vadehra</title>
-    <link rel="stylesheet" href="style.css" type="text/css">
-   </head>
-  <body>
-    <div class=container>
-      <div class=header>
-        <a href="http://ankitvad.github.io/">Ankit Vadehra</a> (Projects and Doings.)
-      </div>
-      <div class=navigation>
-        <ul>
-          <li><a href="/">home</a>
-          <li><a href="/blog/blog.html">blog</a>
-          <li><a href="/blog/projects.html">projects</a>
-          </ul>
-      </div>
-      <div class=body>
-      <div class=entry-wrapper>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projects by Ankit Vadehra.">
+<title>Projects | Ankit Vadehra</title>
+<link rel="icon" href="/favicon1.ico">
+<link rel="stylesheet" href="/tokens.css">
 
-      <!--a new entry post starts here.-->
-      <!--NEW-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-April, 2016
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/ShareIt">ShareIt</a>
-<!-- The Post Title in Line (10) -->
-</h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-Smart image sharing platform with image nudity detection, caption generation and ranking using Image Processing, Deep Learning and Wilson's Lower-bound interval respectively.
+<style>
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4.5rem;
+}
 
-</p>
-</div>
-</div>
-</div>
+/* same window as the blog index: the card scrolls, the page doesn't */
+#card {
+  width: min(var(--card-index), 92vw);
+  height: min(780px, 84svh);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.panel {
+  flex: 1;
+  padding: 0 var(--card-pad) var(--card-pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1rem, 2.4vmin, 1.15rem);
+  line-height: 1.5;
+}
+.panel .mini {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--card-pad) 0 0.6em;
+  background: var(--paper) url("/bg.png") repeat;
+}
 
+h2 {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 9vmin, 4rem);
+  line-height: 0.95;
+  margin: 0.35em 0 0.15em;
+  color: var(--accent);
+}
+.intro { opacity: 0.65; font-style: italic; margin-bottom: 1.6em; }
 
-      <!--a new entry post starts here.-->
-      <!--NEW-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-November, 2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/PulseOximeter">Pulse Oximeter</a>
-<!-- The Post Title in Line (10) -->
-</h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-Detecting the amount of oxygen in blood found by the difference in absorption of white and infrared light using Arduino micro-controller, LED and photo-resistors.
-</p>
-</div>
-</div>
-</div>
+/* ---- the list ---- */
+.projects { list-style: none; }
+.project {
+  display: grid;
+  grid-template-columns: 3.2em 1fr;
+  gap: 0.2em 1.2em;
+  padding: 0.55em 0 0.75em;
+  border-top: 1px solid var(--rule);
+}
+.project:last-child { border-bottom: 1px solid var(--rule); }
+.project .year {
+  font-family: var(--display);
+  font-size: 0.78em;
+  color: var(--nav);
+  padding-top: 0.35em;
+}
+.project h3 {
+  font-family: var(--display);
+  font-weight: normal;
+  font-size: 1.15em;
+  line-height: 1.15;
+}
+.project h3 a { transition: transform 0.15s, color 0.15s; display: inline-block; }
+.project h3 a:hover, .project h3 a:focus-visible { color: var(--accent); transform: translateX(0.3em); }
+.project h3 span { color: var(--ink); }
+.project p { margin-top: 0.15em; opacity: 0.8; font-size: 0.95em; }
+.project .links {
+  margin-top: 0.35em;
+  font-family: var(--display);
+  font-size: 0.72em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9em;
+}
+.project .links a { color: var(--nav); }
+.project .links a:hover { color: var(--accent); }
+.project .tags { color: var(--nav); }
 
+@media (max-width: 480px) {
+  .project { grid-template-columns: 1fr; }
+}
+</style>
+</head>
 
+<body data-section="projects">
 
+<canvas id="dust" aria-hidden="true" data-count="55" data-edges="1"></canvas>
 
-      <!--a new entry post starts here.-->
-      <!--NEW-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-October, 2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/TVSeriesRatingVisualization">TVSeries Rating Visualization
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-Visualizing the TV Series Rating over the run of the Program.
-</p>
-</div>
-</div>
-</div>
-      <!--a new entry post starts here.-->
-      <!--NEW-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-May, 2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="http://ankitvad.github.io/blog/visualizingwhatsappchathistory.html">Vizualizing WhatsApp Chat History
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-Simple Python scripts to visualize and analyze WhatsApp chat history, generating message count and word frequency.
-</p>
-</div>
-</div>
-</div>
-
-
-
-
-
-<!--Start New Post Here-->
-<!--Start New Post Here-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-April, 2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/AttendanceManagementSystem">Attendance Management System
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A system that allows marking attendance by matching MD5-Hash keys of images and provides CSV files for easy transfer.
-</p>
-</div>
-</div>
-</div>
-
-
-
-<!--Start New Post Here-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Feb, 2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="http://whatarepeoplesaying.herokuapp.com/">What Are People Saying?
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A Twitter Sentiment Analyzer using Twitters v1.1 Search API, that requests tweets and classifies them as Positive/Negative along with a visualization. Can be used as a Product Classifier or a Market/Location Research tool.
-</p>
-</div>
-</div>
-</div>
-
-
-<!--Start New Post Here-->
-<!--Start New Post Here-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Jan, 2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/goto">goto
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-Linux Shell 'cd' replacement tool. CD on steroids, with fuzzy file finder and a directory bookmark saver.
-</p>
-</div>
-</div>
-</div>
-
-
-<!--Start New Post Here-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Jan, 2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/GetComics">GetComics
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A simple BASH+Python code to download PHDComics Web Comics sequentially.
-</p>
-</div>
-</div>
-</div>
-
-<!--END NEW POST-->
-<div class=entry-overview>
-<div class=date>
-<!-- The Date in Line (5) -->
-Dec, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="http://github.com/ankitvad/caffeinepost">CaffeinePost
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A static Blog Generator using BASH(+Python)
-</p>
-</div>
-</div>
-</div>
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Oct, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/BroCode">BroCode
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A Fun Esoteric Programming Language, developed as a variant of BrainF**k Language. Parses an array of tokens like a turing-strip.
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Oct, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/PageRank">PageRank
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-Computing the PageRank on the wt2g-TREC 1997 web crawl. Using the Google PageRank algorithm that uses Markov Chain Model to imitate a Random Web Walk.
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Sep, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/tweety">Tweety
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A fun and awesome Twitter Clone built in PHP+MySQL. Has features for following/un following users posting tweets and searching for users/tweets. Live At: <a href="http://tweety.gopagoda.com/">Tweety..</a>
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Sep, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/NetworkChatClient">Network Chat Client
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A Network/LAN chat client using Socket programming in Python. Uses TCP connection approach with a single server running that can handle multiple client connections.
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-July, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/RandomNumberGenerator">Random Number Generation
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-A Random Number Generator using Linear Congruential Formula.
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-May, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/vadOS">VadOS
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-UNIX style OS for the x86 architecture. Support for Monitor, Descriptor Tables, Paging and a VFS using a Heap Data structure.
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-April, 2014
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/malloc">Malloc()
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-First-Fit memory allocator, which uses a singly Linked List to attach the memory freed using free(), and makes it available for reuse.
-
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Sep, 2013
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/DataStructureProjects">Batman and Joker
-
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-A maze-search game based on different Graph traversal Algorithms.
-
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-Aug, 2013
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/DataStructureProjects/">Prime Generation Optimality
-
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-<!-- The Small Detail in Line (15) -->
-Compares the Sieve of Eratosthenes and Nested-for-loops algorithm as well as the Linked-List and Binary Search Tree container on the basis of time taken for different boundary conditions constraints imposed on the range of numbers.
-
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-July, 2013
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/ConwaysGameOfLife">Conways Game Of Life
-
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-  A C++ Implementation of how a society forms and refines over a period of time.
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--START COPY-->
-<div class=entry-overview>      
-<div class=date>
-<!-- The Date in Line (5) -->
-July, 2013
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="https://github.com/ankitvad/ComputerAnswers">Computer Answers Virtual Tarrot
-
-<!-- The Post Title in Line (10) -->
-</a></h1>
-<div class=summary>
-<p>
-An implementation of the Peter Answers Virtual Tarrot.
-</p>
-</div>
-</div>
-</div>
-<!--END COPY-->
-
-<!--END_OF_ENTRY-->      
-  </div>
-</div>
-
-      <div class=footer>
-        <p>Blog Powered using <a href="http://github.com/ankitvad/caffeinepost">CaffeinePost</a></p>
-        <p>You can find me at:</p>
-        <p><a href="http://github.com/ankitvad">GitHub</a>, <a href="http://www.linkedin.com/in/ankitvad">LinkedIn</a>, <a href="https://www.facebook.com/ankit.vadehra">Facebook</a>,<br><a href="http://www.twitter.com/ankitvad">Twitter</a></p>
-        
-      </div>
-    
+<div id="card" class="card">
+  <section class="panel" aria-label="Projects">
+    <div class="mini">
+      <a href="/">Home</a>
+      <a href="/blog/blog.html">Blog</a>
+      <a href="/#about">About</a>
     </div>
-  </body>
+
+    <h2>Projects</h2>
+    <p class="intro">Things I have built, mostly small tools that scratched an itch.</p>
+
+    <ul class="projects">
+      <li class="project">
+        <span class="year">2015</span>
+        <div>
+          <h3><a href="https://github.com/ankitvad/caffeinepost">CaffeinePost</a></h3>
+<p>A static blog generator in BASH and Python. Runs this blog.</p>          <div class="links">
+<a href="https://github.com/ankitvad/caffeinepost">Code</a><span class="tags">bash, python, tooling</span>          </div>
+        </div>
+      </li>
+      <li class="project">
+        <span class="year">2015</span>
+        <div>
+          <h3><a href="https://github.com/ankitvad/VisualizeWhatsAppChatHistory">Visualize WhatsApp Chat History</a></h3>
+<p>Split exported chat logs into dates and messages, then plot who talks more and about what.</p>          <div class="links">
+<a href="https://github.com/ankitvad/VisualizeWhatsAppChatHistory">Code</a><a href="/blog/visualizingwhatsappchathistory.html">Blog post</a><span class="tags">python, matplotlib, viz</span>          </div>
+        </div>
+      </li>
+      <li class="project">
+        <span class="year">2015</span>
+        <div>
+          <h3><span>GOTO</span></h3>
+<p>Linux shell cd replacement. cd on steroids, with a fuzzy finder and directory bookmarks.</p>          <div class="links">
+<a href="/blog/gotoacdreplacementtoolforlinux.html">Blog post</a><span class="tags">bash, linux, tooling</span>          </div>
+        </div>
+      </li>
+      <li class="project">
+        <span class="year">2014</span>
+        <div>
+          <h3><span>Twitter Sentiment Analyzer</span></h3>
+<p>Pulls tweets through the v1.1 Search API, classifies them positive or negative, and visualizes the result. Usable as a product or market-research probe.</p>          <div class="links">
+<span class="tags">python, nlp, viz</span>          </div>
+        </div>
+      </li>
+      <li class="project">
+        <span class="year">2014</span>
+        <div>
+          <h3><span>PageRank on wt2g</span></h3>
+<p>Computing PageRank over the wt2g TREC 1997 web crawl with a Markov-chain random-walk model.</p>          <div class="links">
+<span class="tags">python, algorithms</span>          </div>
+        </div>
+      </li>
+      <li class="project">
+        <span class="year">2013</span>
+        <div>
+          <h3><span>An esoteric language</span></h3>
+<p>A small BrainF**k variant. Parses an array of tokens like a Turing strip.</p>          <div class="links">
+<span class="tags">c, languages</span>          </div>
+        </div>
+      </li>
+      <li class="project">
+        <span class="year">2013</span>
+        <div>
+          <h3><span>LAN chat client</span></h3>
+<p>A network chat client using socket programming in Python.</p>          <div class="links">
+<span class="tags">python, networking</span>          </div>
+        </div>
+      </li>
+      <li class="project">
+        <span class="year">2013</span>
+        <div>
+          <h3><span>Peter Answers</span></h3>
+<p>An implementation of the virtual tarot game.</p>          <div class="links">
+<span class="tags">javascript, fun</span>          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <svg class="sig" viewBox="0 0 64 20" aria-hidden="true">
+    <path class="w" d="M 4 10 C 11 3, 18 3, 25 10 C 32 17, 39 17, 46 10"/>
+    <path class="s" d="M 4 10 L 54 10"/>
+    <path class="h" d="M 52.5 7.8 L 58 10 L 52.5 12.2 Z"/>
+  </svg>
+  <p>Ankit Vadehra. Hosted on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+  <p class="quote">&ldquo;The code is free, but it’s priceless.&rdquo;</p>
+</footer>
+<script src="/dust.js"></script>
+</body>
 </html>

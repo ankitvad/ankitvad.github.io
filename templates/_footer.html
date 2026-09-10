@@ -1,0 +1,9 @@
+<footer class="site-footer{% if footer_static %} static{% endif %}">
+  <svg class="sig" viewBox="0 0 64 20" aria-hidden="true">
+    <path class="w" d="M 4 10 C 11 3, 18 3, 25 10 C 32 17, 39 17, 46 10"/>
+    <path class="s" d="M 4 10 L 54 10"/>
+    <path class="h" d="M 52.5 7.8 L 58 10 L 52.5 12.2 Z"/>
+  </svg>
+  <p>{{ site.name }}.{% for c in site.footer.credits %} {{ c.verb }} <a href="{{ c.url }}">{{ c.label }}</a>{% if not loop.last %},{% else %}.{% endif %}{% endfor %}</p>
+  <p class="quote">&ldquo;{{ site.footer.quote|replace("'", "’") }}&rdquo;</p>
+</footer>

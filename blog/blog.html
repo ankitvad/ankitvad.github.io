@@ -1,126 +1,180 @@
-<html>
-  <head>
-    <meta charset=utf-8>
-    <title>Blog | Ankit Vadehra</title>
-    <link rel="stylesheet" href="style.css" type="text/css">
-   </head>
-  <body>
-    <div class=container>
-      <div class=header>
-        <a href="http://ankitvad.github.io/">Ankit Vadehra</a> (Thoughts and Musings.)
-      </div>
-      <div class=navigation>
-        <ul>
-          <li><a href="/">home</a>
-          <li><a href="/blog/blog.html">blog</a>
-          <li><a href="/blog/projects.html">projects</a>
-          </ul>
-      </div>
-      <div class=body>
-      <div class=entry-wrapper>
-      <!--a new entry post starts here.-->
-      <!--NEW-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ankit Vadehra — Blog. Thoughts and Musings.">
+<title>Blog | Ankit Vadehra</title>
+<link rel="icon" href="/favicon1.ico">
+<link rel="stylesheet" href="/tokens.css">
 
+<style>
+html, body { height: 100%; }
+body {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
 
-<div class=entry-overview>
-<!--Add the Post Here -->
-<div class=date>
-<!-- The Date in Line (5) -->
-06/08/2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="
-visualizingwhatsappchathistory.html
-">
-<!-- The Post Title in Line (10) -->
-Visualizing WhatsApp Chat History
-</a></h1>
-<div class=summary>
-<p>
-to analyze and visualize what they are saying.
-<!-- The Small Detail in Line (15) -->
-</p>
-</div>
-</div>
-</div>
-<div class=entry-overview>
-<!--Add the Post Here -->
-<div class=date>
-<!-- The Date in Line (5) -->
-31/01/2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="
-gotoacdreplacementtoolforlinux.html
-">
-<!-- The Post Title in Line (10) -->
-GOTO a cd replacement tool for Linux
-</a></h1>
-<div class=summary>
-<p>
-Linux Shell 'cd' replacement tool. cd on steroids, with fuzzy file finder and a directory bookmark saver.
-<!-- The Small Detail in Line (15) -->
-</p>
-</div>
-</div>
-</div>
-<div class=entry-overview>
-<!--Add the Post Here -->
-<div class=date>
-<!-- The Date in Line (5) -->
-20/01/2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="
-completingthegitgame.html
-">
-<!-- The Post Title in Line (10) -->
-Completing The GitGame
-</a></h1>
-<div class=summary>
-<p>
-The GitHub "git" game, it's really fun.
-<!-- The Small Detail in Line (15) -->
-</p>
-</div>
-</div>
-</div>
-<div class=entry-overview>
-<!--Add the Post Here -->
-<div class=date>
-<!-- The Date in Line (5) -->
-15/01/2015
-</div>
-<div class=detail>
-<!-- The link in Line (9) -->
-<h1><a href="
-downloadingphdcomicswebcomics.html
-">
-<!-- The Post Title in Line (10) -->
-Downloading PHDComics WebComics
-</a></h1>
-<div class=summary>
-<p>
-A simple BASH+Python script to sequentially download PHDComics Comic Strips.
-<!-- The Small Detail in Line (15) -->
-</p>
-</div>
-</div>
-</div>
-<!--END_OF_ENTRY-->      
-  </div>
-</div>
+/* the window grows for the blog; the card scrolls, the page doesn't */
+#card {
+  width: min(var(--card-index), 92vw);
+  height: min(780px, 88svh);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.panel {
+  flex: 1;
+  padding: var(--card-pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1rem, 2.4vmin, 1.2rem);
+  line-height: 1.35;
+}
+.panel .mini { position: sticky; top: 0; }
 
-      <div class=footer>
-        <p>Blog Powered using <a href="http://github.com/ankitvad/caffeinepost">CaffeinePost</a></p>
-        <p>You can find me at:</p>
-        <p><a href="http://github.com/ankitvad">GitHub</a>, <a href="http://www.linkedin.com/in/ankitvad">LinkedIn</a>, <a href="https://www.facebook.com/ankit.vadehra">Facebook</a>,<br> <a href="http://www.twitter.com/ankitvad">Twitter</a></p>
-        
-      </div>
-    
+h2 {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 9vmin, 4rem);
+  line-height: 0.95;
+  margin: 0.35em 0 0.15em;
+  color: var(--accent);
+}
+.tagline { opacity: 0.6; font-style: italic; margin-bottom: 1.6em; }
+
+/* ---- year groups ---- */
+.year {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+  gap: 0.4em 1.2em;
+  margin-bottom: 1.8em;
+}
+.year > h3 {
+  grid-column: 1 / -1;
+  font-family: var(--display);
+  font-size: 0.8em;
+  color: var(--nav);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.3em;
+  margin-bottom: 0.4em;
+}
+.year time {
+  font-family: var(--display);
+  font-size: 0.78em;
+  color: var(--nav);
+  padding-top: 0.3em;
+  white-space: nowrap;
+}
+.post {
+  display: block;
+  padding: 0.15em 0 0.55em;
+  transition: transform 0.15s;
+}
+.post:hover, .post:focus-visible { transform: translateX(0.3em); }
+.post b {
+  display: block;
+  font-family: var(--display);
+  font-weight: normal;
+  font-size: 1.15em;
+  line-height: 1.15;
+  transition: color 0.15s;
+}
+.post:hover b, .post:focus-visible b { color: var(--accent); }
+.post small {
+  display: block;
+  font-size: 0.92em;
+  opacity: 0.75;
+  margin-top: 0.15em;
+}
+.post .tags {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.7em;
+  color: var(--nav);
+  margin-top: 0.3em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.post:hover .tags, .post:focus-visible .tags { opacity: 1; }
+@media (hover: none) { .post .tags { opacity: 1; } }
+
+.powered {
+  font-family: var(--display);
+  font-size: 0.75em;
+  color: var(--nav);
+  margin-top: 1em;
+}
+.powered a:hover { color: var(--accent); }
+
+@media (max-width: 480px) {
+  .year { grid-template-columns: 1fr; gap: 0; }
+  .year time { padding-top: 0.6em; }
+}
+</style>
+</head>
+
+<body data-section="blog">
+
+<canvas id="dust" aria-hidden="true" data-count="90"></canvas>
+
+<div id="card" class="card">
+  <section class="panel" aria-label="Blog">
+    <div class="mini">
+      <a href="/">Home</a>
+      <a href="/blog/projects.html">Projects</a>
+      <a href="/#about">About</a>
     </div>
-  </body>
+
+    <h2>Blog</h2>
+    <p class="tagline">Thoughts and Musings.</p>
+
+    <div class="year">
+      <h3>2015</h3>
+
+      <time datetime="2015-08-06">06/08/2015</time>
+      <a class="post" href="/blog/visualizingwhatsappchathistory.html">
+        <b>Visualizing WhatsApp Chat History</b>
+        <small>Two small Python scripts to split chat logs into dates and messages, then plot who talks more, and about what.</small>
+        <span class="tags">python, matplotlib, viz</span>
+      </a>
+
+      <time datetime="2015-01-31">31/01/2015</time>
+      <a class="post" href="/blog/gotoacdreplacementtoolforlinux.html">
+        <b>GOTO, a cd replacement tool for Linux</b>
+        <small>Linux shell 'cd' replacement tool. cd on steroids, with fuzzy file finder and a directory bookmark saver.</small>
+        <span class="tags">bash, linux, tools</span>
+      </a>
+
+      <time datetime="2015-01-20">20/01/2015</time>
+      <a class="post" href="/blog/completingthegitgame.html">
+        <b>Completing The GitGame</b>
+        <small>The GitHub "git" game. It's really fun.</small>
+        <span class="tags">git</span>
+      </a>
+
+      <time datetime="2015-01-15">15/01/2015</time>
+      <a class="post" href="/blog/downloadingphdcomicswebcomics.html">
+        <b>Downloading PHDComics WebComics</b>
+        <small>A simple BASH+Python script to sequentially download PHDComics comic strips.</small>
+        <span class="tags">bash, python</span>
+      </a>
+    </div>
+
+    <p class="powered">Blog powered using <a href="https://github.com/ankitvad/caffeinepost">CaffeinePost</a></p>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <p>Hosted on <a href="https://pages.github.com/">GitHub Pages</a> &nbsp;|&nbsp; &ndash;Ankit.Vadehra | "The Code is free, but it's Priceless."</p>
+</footer>
+
+<script src="/dust.js"></script>
+<script>
+/* hovering a post sends a surge through the waves, same as a section change on home */
+document.querySelectorAll(".post").forEach(function (a) {
+  a.addEventListener("pointerenter", function () { window.dustPulse && window.dustPulse(); });
+});
+</script>
+</body>
 </html>
